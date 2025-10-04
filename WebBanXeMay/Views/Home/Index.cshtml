@@ -1,0 +1,203 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<!-- HERO: trái text, phải ảnh giữ màu; sạch & cân bằng -->
+<section class="mb-10">
+    <div class="mx-auto max-w-screen-xl px-4 md:px-6">
+        <div class="rounded-2xl overflow-hidden bg-white border soft-shadow">
+            <div class="grid md:grid-cols-2">
+                <!-- Trái: gradient hồng + chữ -->
+                <div class="bg-gradient-to-br from-pink-500 to-rose-500 text-white p-8 md:p-12 flex items-center">
+                    <div class="max-w-xl">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-sm mb-4">Ưu đãi tháng này</span>
+                        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight">Motorbike Store</h1>
+                        <p class="mt-2 text-lg md:text-xl opacity-95">Đồng hành cùng bạn trên mọi nẻo đường</p>
+                        <p class="mt-3 text-white/90">Xe chính hãng • Giá tốt • Giao nhanh • Bảo hành toàn quốc</p>
+						<div class="mt-6 flex flex-wrap gap-3">
+							<a href="e:\bán xe máy\webbanxemay\webbanxemay\controllers\homecontroller.cs">e:\bán xe máy\webbanxemay\webbanxemay\controllers\homecontroller.cs</a>
+                            <a href="~/Product" class="px-6 py-3 rounded-xl bg-white text-pink-600 font-semibold hover:bg-gray-100">Xem xe ngay</a>
+                            <a href="~/Contact" class="px-6 py-3 rounded-xl border border-white/80 text-white hover:bg-white/10">Cần tư vấn</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phải: ảnh sắc nét, KHÔNG phủ hồng -->
+                <div class="relative">
+                    <img src="/images/hero-showroom.jpg"
+                         alt="Motorbike showroom"
+                         class="h-full w-full object-cover clip-l"
+                         style="object-position: 70% center; filter: contrast(1.05) saturate(1.05);" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- THƯƠNG HIỆU NỔI BẬT -->
+<section class="container mx-auto px-6 mb-12">
+    <h2 class="text-2xl font-bold text-center text-pink-600 mb-6">Thương hiệu nổi bật</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-5">
+        <a href="~/Product?brand=Honda" class="group bg-white border rounded-xl p-4 flex flex-col items-center hover:shadow-lg hover:border-pink-300 transition">
+            <img src="/images/logo-honda.png" class="h-12 mb-2 opacity-90 group-hover:opacity-100" alt="Honda">
+            <span class="font-medium">Honda</span>
+        </a>
+        <a href="~/Product?brand=Yamaha" class="group bg-white border rounded-xl p-4 flex flex-col items-center hover:shadow-lg hover:border-pink-300 transition">
+            <img src="/images/logo-yamaha.png" class="h-12 mb-2 opacity-90 group-hover:opacity-100" alt="Yamaha">
+            <span class="font-medium">Yamaha</span>
+        </a>
+        <a href="~/Product?brand=Suzuki" class="group bg-white border rounded-xl p-4 flex flex-col items-center hover:shadow-lg hover:border-pink-300 transition">
+            <img src="/images/logo-suzuki.png" class="h-12 mb-2 opacity-90 group-hover:opacity-100" alt="Suzuki">
+            <span class="font-medium">Suzuki</span>
+        </a>
+        <a href="~/Product?brand=SYM" class="group bg-white border rounded-xl p-4 flex flex-col items-center hover:shadow-lg hover:border-pink-300 transition">
+            <img src="/images/logo-sym.png" class="h-12 mb-2 opacity-90 group-hover:opacity-100" alt="SYM">
+            <span class="font-medium">SYM</span>
+        </a>
+    </div>
+</section>
+
+<!-- SẢN PHẨM NỔI BẬT -->
+<section class="container mx-auto px-6 mb-12">
+    <div class="flex items-center justify-between mb-6">
+        <h2 class="text-2xl font-bold text-pink-600">Xe nổi bật</h2>
+        <a class="text-pink-600 hover:underline" href="~/Product">Xem tất cả</a>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
+            <img src="/images/wave.jpg" alt="Honda Wave Alpha" class="w-full h-44 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold">Honda Wave Alpha 110</h3>
+                <p class="text-sm text-gray-500 mb-2">Honda • 2024</p>
+                <div class="font-bold text-pink-600 mb-3">18.990.000 ₫</div>
+                <a href="~/Product?brand=Honda&model=Wave" class="block w-full text-center py-2 rounded-lg bg-pink-500 text-white hover:bg-pink-600">
+                    Xem chi tiết
+                </a>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
+            <img src="/images/vision.jpg" alt="Honda Vision" class="w-full h-44 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold">Honda Vision 110</h3>
+                <p class="text-sm text-gray-500 mb-2">Honda • 2024</p>
+                <div class="font-bold text-pink-600 mb-3">31.990.000 ₫</div>
+                <a href="~/Product?brand=Honda&model=Vision" class="block w-full text-center py-2 rounded-lg bg-pink-500 text-white hover:bg-pink-600">
+                    Xem chi tiết
+                </a>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
+            <img src="/images/exciter155.jpg" alt="Yamaha Exciter 155" class="w-full h-44 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold">Yamaha Exciter 155</h3>
+                <p class="text-sm text-gray-500 mb-2">Yamaha • 2024</p>
+                <div class="font-bold text-pink-600 mb-3">51.200.000 ₫</div>
+                <a href="~/Product?brand=Yamaha&model=Exciter" class="block w-full text-center py-2 rounded-lg bg-pink-500 text-white hover:bg-pink-600">
+                    Xem chi tiết
+                </a>
+            </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition">
+            <img src="/images/nvx.jpg" alt="Yamaha NVX 155" class="w-full h-44 object-cover">
+            <div class="p-4">
+                <h3 class="font-semibold">Yamaha NVX 155</h3>
+                <p class="text-sm text-gray-500 mb-2">Yamaha • 2024</p>
+                <div class="font-bold text-pink-600 mb-3">55.900.000 ₫</div>
+                <a href="~/Product?brand=Yamaha&model=NVX" class="block w-full text-center py-2 rounded-lg bg-pink-500 text-white hover:bg-pink-600">
+                    Xem chi tiết
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KHUYẾN MÃI / TIN MỚI -->
+<section class="container mx-auto px-6 mb-12">
+    <div class="rounded-2xl bg-pink-50 border border-pink-100 p-6 md:flex items-center gap-6">
+        <img src="/images/promo.jpg" class="w-full md:w-72 h-40 object-cover rounded-xl mb-4 md:mb-0" alt="Khuyến mãi">
+        <div class="flex-1">
+            <h3 class="text-xl font-bold text-pink-700 mb-1">Giảm đến 3.000.000 ₫ cho xe tay ga</h3>
+            <p class="text-gray-600 mb-3">Áp dụng cho Vision, Janus, Grande… số lượng có hạn trong tháng này.</p>
+            <a href="~/Product?tag=promo" class="inline-block px-4 py-2 rounded-lg bg-pink-500 text-white hover:bg-pink-600">Xem ưu đãi</a>
+        </div>
+    </div>
+</section>
+
+<!-- FEEDBACK KHÁCH HÀNG -->
+<section class="container mx-auto px-6 mb-12">
+    <h2 class="text-2xl font-bold text-center text-pink-600 mb-6">Khách hàng nói gì?</h2>
+    <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white border rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <img src="/images/user1.jpg" class="w-10 h-10 rounded-full object-cover" alt="">
+                <div>
+                    <div class="font-semibold">Chị Mai</div>
+                    <div class="text-xs text-gray-500">Cầu Giấy, Hà Nội</div>
+                </div>
+            </div>
+            <p class="text-gray-600">“Mua Vision trả góp, thủ tục nhanh. Nhân viên tư vấn nhiệt tình, xe mới chính hãng.”</p>
+        </div>
+        <div class="bg-white border rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <img src="/images/user2.jpg" class="w-10 h-10 rounded-full object-cover" alt="">
+                <div>
+                    <div class="font-semibold">Anh Nam</div>
+                    <div class="text-xs text-gray-500">Từ Liêm, Hà Nội</div>
+                </div>
+            </div>
+            <p class="text-gray-600">“Giá tốt, giao xe đúng hẹn. Có bảo hành đầy đủ, rất yên tâm.”</p>
+        </div>
+        <div class="bg-white border rounded-2xl p-5">
+            <div class="flex items-center gap-3 mb-3">
+                <img src="/images/user3.jpg" class="w-10 h-10 rounded-full object-cover" alt="">
+                <div>
+                    <div class="font-semibold">Bạn Huy</div>
+                    <div class="text-xs text-gray-500">Đống Đa, Hà Nội</div>
+                </div>
+            </div>
+            <p class="text-gray-600">“Mình chọn Exciter 155. Trải nghiệm lái rất thích, cửa hàng hỗ trợ đăng ký biển số luôn.”</p>
+        </div>
+    </div>
+</section>
+
+<!-- TRUST BADGES -->
+<section class="bg-pink-50 py-10">
+    <div class="container mx-auto px-6 grid sm:grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+            <div class="mx-auto w-12 h-12 rounded-full bg-white border flex items-center justify-center mb-3">🚚</div>
+            <h4 class="font-semibold text-pink-700">Giao hàng toàn quốc</h4>
+            <p class="text-sm text-gray-600">Nhanh chóng – an toàn</p>
+        </div>
+        <div>
+            <div class="mx-auto w-12 h-12 rounded-full bg-white border flex items-center justify-center mb-3">🛡️</div>
+            <h4 class="font-semibold text-pink-700">Bảo hành chính hãng</h4>
+            <p class="text-sm text-gray-600">100% xe mới</p>
+        </div>
+        <div>
+            <div class="mx-auto w-12 h-12 rounded-full bg-white border flex items-center justify-center mb-3">💳</div>
+            <h4 class="font-semibold text-pink-700">Thanh toán linh hoạt</h4>
+            <p class="text-sm text-gray-600">Tiền mặt / chuyển khoản</p>
+        </div>
+        <div>
+            <div class="mx-auto w-12 h-12 rounded-full bg-white border flex items-center justify-center mb-3">📞</div>
+            <h4 class="font-semibold text-pink-700">Hỗ trợ 24/7</h4>
+            <p class="text-sm text-gray-600">Tư vấn miễn phí</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA CUỐI TRANG -->
+<section class="container mx-auto px-6 py-12 text-center">
+    <div class="bg-gradient-to-r from-pink-500 to-rose-500 text-white p-10 rounded-2xl shadow">
+        <h2 class="text-2xl font-bold mb-2">Cần tư vấn chọn xe?</h2>
+        <p class="mb-5">Gọi ngay hotline <span class="font-semibold">0976 555 223</span> hoặc để lại thông tin</p>
+        <a href="~/Contact" class="inline-block px-6 py-3 bg-white text-pink-600 font-semibold rounded-xl hover:bg-gray-100">
+            Liên hệ ngay
+        </a>
+    </div>
+</section>

@@ -1,0 +1,184 @@
+﻿@* Header 2 tầng: Topbar (logo/slogan/search/liên hệ) + Navbar (menu/dropdown) *@
+<div class="border-b bg-white">
+
+    <!-- Topbar -->
+    <div class="container mx-auto px-4 py-3 grid grid-cols-2 lg:grid-cols-[220px_1fr_420px] gap-4 items-center">
+        <!-- Logo (luôn về Trang chủ) -->
+        <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3">
+            <img src="/images/logo-moto.png" alt="Motorbike Store" class="h-10 w-10 object-contain">
+            <div class="leading-tight">
+                <div class="text-lg font-bold text-pink-600">Xe Máy</div>
+                <div class="text-[13px] italic text-gray-500">Tự hào mang giá trị sử dụng đến với khách hàng</div>
+            </div>
+        </a>
+
+        <!-- Search -->
+        <form asp-controller="Product" asp-action="Index" method="get" class="hidden md:flex items-stretch">
+            <input name="q" type="search" placeholder="Tìm kiếm..."
+                   class="flex-1 rounded-l-xl border border-pink-300/70 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+            <button type="submit"
+                    class="px-4 rounded-r-xl bg-pink-600 text-white hover:bg-pink-700">
+                🔍
+            </button>
+        </form>
+
+        <!-- Contact -->
+        <div class="hidden lg:flex justify-end gap-6 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="text-pink-600">📞</span>
+                <div>
+                    <div class="font-semibold text-pink-600">0976 555 223</div>
+                    <div class="text-gray-500">Hotline tư vấn</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-pink-600">✉️</span>
+                <div>
+                    <div class="font-medium">muabanxemay@gmail.com</div>
+                    <div class="text-gray-500">Email</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-pink-600">📍</span>
+                <div>
+                    <div class="font-medium">441 Lĩnh Nam Hoàng Mai Hà Nội</div>
+                    <div class="text-gray-500">Hà Nội</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search (mobile) -->
+        <form asp-controller="Product" asp-action="Index" method="get" class="md:hidden col-span-2">
+            <div class="flex">
+                <input name="q" type="search" placeholder="Tìm kiếm..."
+                       class="flex-1 rounded-l-xl border border-pink-300/70 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                <button class="px-4 rounded-r-xl bg-pink-600 text-white">🔍</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-pink-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+                <!-- left: main menu -->
+                <ul class="hidden md:flex gap-1">
+                    <!-- Trang chủ -->
+                    <li>
+                        <a asp-controller="Home" asp-action="Index"
+                           class="px-4 py-3 inline-block rounded-lg hover:bg-pink-700 @(ViewContext.RouteData.Values["controller"]?.ToString()=="Home"?"bg-pink-700":"")"
+                           aria-current="page">
+                            Trang chủ
+                        </a>
+                    </li>
+
+                    <!-- Ví dụ menu HONDA -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">
+                            HONDA ▾
+                        </a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition
+                        absolute left-0 top-full z-20 w-[520px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <div class="grid grid-cols-2 gap-4 uppercase text-sm tracking-wide">
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=Wave">Wave</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=Vision">Vision</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=AirBlade">Air Blade</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=WinnerX">Winner X</a></li>
+                                </ul>
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=SH">SH</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=Future">Future</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=Lead">Lead</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Honda&model=PCX">PCX</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    @* Hãng: YAMAHA *@
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">
+                            YAMAHA ▾
+                        </a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition
+                        absolute left-0 top-full z-20 w-[520px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <div class="grid grid-cols-2 gap-4 uppercase text-sm tracking-wide">
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=Exciter">Exciter</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=Sirius">Sirius</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=Jupiter">Jupiter</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=NVX">NVX</a></li>
+                                </ul>
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=Janus">Janus</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=Grande">Grande</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=R15">R15</a></li>
+                                    <li><a class="hover:text-pink-600" href="~/Product?brand=Yamaha&model=MT15">MT-15</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    @* PIAGGIO, SYM, SUZUKI - rút gọn mẫu giống trên *@
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">PIAGGIO ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Piaggio&model=Liberty">Liberty</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Piaggio&model=Medley">Medley</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Piaggio&model=Zip">Zip</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Piaggio&model=Vespa">Vespa</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">SYM ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=SYM&model=Galaxy">Galaxy</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=SYM&model=Star">Star SR</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=SYM&model=Elegant">Elegant</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=SYM&model=Husky">Husky</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">SUZUKI ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Suzuki&model=Raider">Raider R150</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Suzuki&model=GD110">GD110</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Suzuki&model=Address">Address</a></li>
+                                <li><a class="hover:text-pink-600" href="~/Product?brand=Suzuki&model=Burgman">Burgman</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- right: actions -->
+                <div class="md:hidden">
+                    <button class="p-2" onclick="window.Nav.toggle()">☰</button>
+                </div>
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="~/Account/Login" class="hover:underline">Đăng nhập</a>
+                    <a href="javascript:void(0)" onclick="window.Cart.openMiniCart()" class="relative">
+                        Giỏ hàng
+                        <span id="cart-badge" class="ml-1 inline-flex items-center justify-center text-xs font-bold bg-white text-pink-600 rounded-full w-5 h-5">0</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden py-2 space-y-2">
+                <a asp-controller="Home" asp-action="Index" class="block px-3 py-2 rounded-lg hover:bg-pink-700">Trang chủ</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Honda">Honda</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Yamaha">Yamaha</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Suzuki">Suzuki</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=SYM">SYM</a>
+            </div>
+        </div>
+    </nav>
+</div>

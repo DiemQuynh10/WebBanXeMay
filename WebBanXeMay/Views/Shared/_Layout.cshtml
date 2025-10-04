@@ -1,0 +1,34 @@
+﻿@{
+    var title = ViewData["Title"] as string ?? "Web Bán Xe Máy";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+
+    <!-- Tailwind CDN cho nhanh giai đoạn FE -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="min-h-screen bg-gray-50">
+    <header class="bg-white shadow">
+        @await Html.PartialAsync("_Header")
+    </header>
+
+    <main class="container mx-auto px-4 py-6">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-white border-t">
+        @await Html.PartialAsync("_Footer")
+    </footer>
+
+    <!-- Script nền chung -->
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

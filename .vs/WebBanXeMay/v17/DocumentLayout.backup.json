@@ -1,0 +1,282 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\shared\\_header.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\shared\\_breadcrumb.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\shared\\_breadcrumb.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\wwwroot\\js\\mock-products.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\wwwroot\\js\\mock-products.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\wwwroot\\js\\products.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\wwwroot\\js\\products.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\wwwroot\\js\\cart.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\wwwroot\\js\\cart.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\shared\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\_viewstart.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\views\\_viewimports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|e:\\b\u00E1n xe m\u00E1y\\webbanxemay\\webbanxemay\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6103CFFE-931D-4357-BA3B-6D216CE21477}|WebBanXeMay\\WebBanXeMay.csproj|solutionrelative:webbanxemay\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e5c86464-96be-4d7c-9a8b-abcb3bbf5f92}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "products.js",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\products.js",
+              "RelativeDocumentMoniker": "WebBanXeMay\\wwwroot\\js\\products.js",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\products.js",
+              "RelativeToolTip": "WebBanXeMay\\wwwroot\\js\\products.js",
+              "ViewState": "AgIAACgAAAAAAAAAAAAgwFsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-30T13:33:19.371Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "mock-products.js",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\mock-products.js",
+              "RelativeDocumentMoniker": "WebBanXeMay\\wwwroot\\js\\mock-products.js",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\mock-products.js",
+              "RelativeToolTip": "WebBanXeMay\\wwwroot\\js\\mock-products.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAB1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-30T13:32:36.034Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "site.js",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\site.js",
+              "RelativeDocumentMoniker": "WebBanXeMay\\wwwroot\\js\\site.js",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\site.js",
+              "RelativeToolTip": "WebBanXeMay\\wwwroot\\js\\site.js",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAUwB0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-30T13:31:29.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "cart.js",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\cart.js",
+              "RelativeDocumentMoniker": "WebBanXeMay\\wwwroot\\js\\cart.js",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\wwwroot\\js\\cart.js",
+              "RelativeToolTip": "WebBanXeMay\\wwwroot\\js\\cart.js",
+              "ViewState": "AgIAADIAAAAAAAAAAAA3wGUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2025-09-30T13:32:59.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Product\\Index.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:31:06.426Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Home\\Index.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Home\\Index.cshtml*",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Home\\Index.cshtml*",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAABEAAACcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:30:42.246Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Shared\\_Footer.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Footer.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Shared\\_Footer.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:30:35.226Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_Header.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Header.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Shared\\_Header.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Header.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Shared\\_Header.cshtml",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAACcAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:30:13.936Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwCIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:29:43.42Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Controllers\\ProductController.cs",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "WebBanXeMay\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T13:28:51.354Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "_Breadcrumb.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Breadcrumb.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\Shared\\_Breadcrumb.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\Shared\\_Breadcrumb.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\Shared\\_Breadcrumb.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T14:52:19.656Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "_ViewStart.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\_ViewStart.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\_ViewStart.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\_ViewStart.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\_ViewStart.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:29:17.781Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "_ViewImports.cshtml",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\_ViewImports.cshtml",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Views\\_ViewImports.cshtml",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Views\\_ViewImports.cshtml",
+              "RelativeToolTip": "WebBanXeMay\\Views\\_ViewImports.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-30T13:29:09.355Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Controllers\\HomeController.cs",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "WebBanXeMay\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T13:27:13.579Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Program.cs",
+              "RelativeDocumentMoniker": "WebBanXeMay\\Program.cs",
+              "ToolTip": "E:\\B\u00E1n xe m\u00E1y\\WebBanXeMay\\WebBanXeMay\\Program.cs",
+              "RelativeToolTip": "WebBanXeMay\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-30T13:25:49.697Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 1524,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
