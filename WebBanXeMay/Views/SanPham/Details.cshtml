@@ -1,0 +1,215 @@
+﻿@model WebBanXeMay.Models.SanPham
+@{
+    ViewData["Title"] = Model.TenSP;
+}
+
+<section class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-2 gap-8 bg-white rounded-2xl shadow-md overflow-hidden border">
+        <!-- Ảnh sản phẩm -->
+        <div class="p-6 flex flex-col items-center justify-center">
+            <div class="rounded-2xl bg-gray-100 flex items-center justify-center overflow-hidden" style="height: 350px;">
+                <img src="@(string.IsNullOrWhiteSpace(Model.ImageUrl)
+        ? Url.Content("~/images/hero-showroom.jpg")
+        : Url.Content(Model.ImageUrl))"
+                     alt="@Model.TenSP"
+                     class="h-full w-auto object-contain" />
+            </div>
+
+
+            <div class="flex justify-center gap-3 mt-4">
+                <!-- Ảnh phụ: thêm sau nếu có -->
+                <img src="@(Url.Content(Model.ImageUrl ?? "~/images/hero-showroom.jpg"))"
+                     class="w-16 h-16 rounded-lg border hover:scale-105 transition cursor-pointer object-cover" />
+                <img src="@(Url.Content(Model.ImageUrl ?? "~/images/hero-showroom.jpg"))"
+                     class="w-16 h-16 rounded-lg border hover:scale-105 transition cursor-pointer object-cover" />
+                <img src="@(Url.Content(Model.ImageUrl ?? "~/images/hero-showroom.jpg"))"
+                     class="w-16 h-16 rounded-lg border hover:scale-105 transition cursor-pointer object-cover" />
+            </div>
+        </div>
+
+        <!-- Thông tin sản phẩm -->
+        <div class="p-8 flex flex-col justify-between">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-extrabold text-gray-900">@Model.TenSP</h1>
+                <p class="text-gray-500 mt-1">@Model.ThuongHieu?.TenTH • @Model.Loai?.TenLoai • @Model.CC cc</p>
+
+                <div class="mt-4">
+                    <span class="text-rose-600 font-bold text-3xl">@Model.Gia.ToString("N0") ₫</span>
+                </div>
+
+                <p class="mt-4 text-gray-700 leading-relaxed">@Model.MoTa</p>
+
+                <div class="mt-5">
+                    <label class="block text-sm font-semibold text-gray-700 mb-1">Màu sắc</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-3 py-1 rounded-full border border-rose-400 bg-rose-50 text-rose-600 font-medium hover:bg-rose-100 transition">Đen đỏ</button>
+                        <button class="px-3 py-1 rounded-full border border-gray-300 hover:border-rose-400 hover:text-rose-600 transition">Trắng xanh</button>
+                        <button class="px-3 py-1 rounded-full border border-gray-300 hover:border-rose-400 hover:text-rose-600 transition">Xám bạc</button>
+                    </div>
+                </div>
+
+                <div class="mt-5 flex items-center gap-3">
+                    <span class="font-semibold text-sm text-gray-700">Số lượng</span>
+                    <input id="qty" type="number" name="quantity" value="1" min="1"
+                           class="w-20 rounded-lg border-gray-300 focus:ring-rose-500 focus:border-rose-500 text-center" />
+                </div>
+            </div>
+            <div class="mt-8 flex gap-3">
+                <!-- Thêm vào giỏ: yêu cầu đăng nhập -->
+                <button type="button"
+                        class="px-3 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded transition"
+                        data-requires-auth
+                        data-redirect-to="/cart"
+                        onclick="AddToCart(@Model.MaSP)">
+                    Thêm vào giỏ
+                </button>
+
+                <!-- Mua ngay: thêm xong chuyển sang Checkout -->
+                <button type="button"
+                        class="flex-1 bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl font-semibold shadow-md transition"
+                        data-requires-auth
+                        onclick="BuyNow(@Model.MaSP)">
+                    ⚡ Mua ngay
+                </button>
+
+
+
+            </div>
+
+
+            <div class="mt-6 border-t pt-4">
+                <h4 class="font-semibold text-gray-700 mb-2">Chính sách & Bảo hành</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                    <li>✅ Bảo hành 3 năm hoặc 30.000 km</li>
+                    <li>🚚 Giao hàng nhanh trong 48 giờ</li>
+                    <li>🔁 Đổi trả trong 7 ngày nếu lỗi kỹ thuật</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mt-10 bg-white rounded-2xl shadow border">
+        <div class="flex border-b">
+            <button class="tab-btn active px-6 py-3 text-sm font-semibold text-rose-600 border-b-2 border-rose-500">Mô tả</button>
+            <button class="tab-btn px-6 py-3 text-sm font-semibold text-gray-500 hover:text-rose-600">Thông số</button>
+            <button class="tab-btn px-6 py-3 text-sm font-semibold text-gray-500 hover:text-rose-600">Đánh giá</button>
+        </div>
+
+        <div class="p-6 space-y-4">
+            <div class="tab-content" id="tab-1">
+                <p>@Model.MoTa</p>
+            </div>
+            <div class="tab-content hidden" id="tab-2">
+                <ul class="grid grid-cols-2 gap-x-8 text-gray-700 text-sm">
+                    <li><span class="text-gray-500">Động cơ:</span> DOHC 150cc</li>
+                    <li><span class="text-gray-500">Công suất:</span> 11.5 kW</li>
+                    <li><span class="text-gray-500">Trọng lượng:</span> 122 kg</li>
+                    <li><span class="text-gray-500">Hộp số:</span> 6 cấp</li>
+                    <li><span class="text-gray-500">Phanh:</span> ABS trước & sau</li>
+                </ul>
+            </div>
+            <div class="tab-content hidden" id="tab-3">
+                <p class="text-gray-500">Chưa có đánh giá nào cho sản phẩm này.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sản phẩm liên quan -->
+    <div class="mt-10">
+        <h3 class="text-xl font-bold text-gray-800 mb-4">Sản phẩm liên quan</h3>
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Loop 3–4 xe khác -->
+            <div class="border rounded-xl overflow-hidden hover:shadow-lg transition">
+                <img src="~/images/honda/airblade.jpg" class="w-full h-40 object-cover" />
+                <div class="p-4">
+                    <div class="font-semibold line-clamp-1">Honda AirBlade 125</div>
+                    <div class="text-rose-600 font-bold mt-1">41,000,000 ₫</div>
+                    <a href="#" class="inline-block mt-2 text-sm text-rose-600 hover:underline">Xem chi tiết</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // ===== Tabs (đơn giản, an toàn) =====
+        (function () {
+          const tabs = document.querySelectorAll(".tab-btn");
+          const contents = document.querySelectorAll(".tab-content");
+          tabs.forEach((btn, i) => {
+            btn.addEventListener("click", function () {
+              tabs.forEach(b => b.classList.remove("text-rose-600","border-b-2","border-rose-500"));
+              contents.forEach(c => c.classList.add("hidden"));
+              btn.classList.add("text-rose-600","border-b-2","border-rose-500");
+              if (contents[i]) contents[i].classList.remove("hidden");
+            });
+          });
+        })();
+
+        // ===== Helpers =====
+        function getQty() {
+          var el = document.getElementById('qty');
+          var q = parseInt(el ? el.value : "1", 10);
+          return isNaN(q) || q < 1 ? 1 : q;
+        }
+
+        async function refreshCartBadge() {
+          try {
+            const res = await fetchAuth('/Cart/Count', { method: 'GET' });
+            const data = await res.json();
+            var elCount = document.getElementById('cart-count');
+            var elTotal = document.getElementById('cart-total');
+            if (elCount) elCount.textContent = (data.count || 0);
+            if (elTotal) elTotal.textContent = ((data.total || 0).toLocaleString('vi-VN') + '₫');
+          } catch (e) { /* ignore */ }
+        }
+
+        function toast(msg) {
+          var t = document.createElement('div');
+          t.className = 'fixed bottom-4 left-1/2 -translate-x-1/2 bg-black text-white text-sm px-4 py-2 rounded-lg shadow z-[60]';
+          t.textContent = msg;
+          document.body.appendChild(t);
+          setTimeout(function(){ t.remove(); }, 1800);
+        }
+
+               // lấy sẵn thông tin SP để hiển thị
+        const P_IMAGE = '@Url.Content(string.IsNullOrWhiteSpace(Model.ImageUrl) ? "~/images/hero-showroom.jpg" : Model.ImageUrl)';
+        const P_NAME  = '@Model.TenSP'.trim();
+        const P_PRICE = @Model.Gia;
+
+        window.AddToCart = async function(id){
+          const q = getQty();
+          const res = await postJsonAuth('/Cart/AddJson', { maSP:id, quantity:q });
+          if(!res) return;
+          if(!res.ok){ alert('Thêm giỏ thất bại ('+res.status+')'); return; }
+          const data = await res.json();
+          if(data?.ok){
+            await refreshCartBadge();
+            // GỌI popup góc trái
+            showMiniCart({
+              id: id,
+              cartTotal: data.total,
+              items: [{ image: P_IMAGE, name: P_NAME, price: P_PRICE, qty: q }]
+            });
+          }
+        };
+              window.BuyNow = async function(id){
+          const q = getQty();
+
+          try {
+            // cố gắng thêm vào giỏ (nếu fail vẫn chuyển sang checkout)
+            const res = await postJsonAuth('/Cart/AddJson', { maSP: id, quantity: q });
+            if (!res) return; // chưa đăng nhập: layout sẽ mở modal/redirect, không chạy tiếp
+            // không cần check res.ok; vẫn cho redirect sau khi thử add
+          } catch (e) {
+            // bỏ qua lỗi, vẫn điều hướng
+          }
+
+          // checkout dùng attribute route [Route("checkout")] => chuyển thẳng /checkout
+          window.location.assign('/checkout?ids=' + encodeURIComponent(id));
+        };
+
+    </script>
+}

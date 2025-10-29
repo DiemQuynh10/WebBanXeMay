@@ -1,0 +1,86 @@
+﻿@model IEnumerable<WebBanXeMay.Models.DonHang>
+@using WebBanXeMay.Models
+
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+    // Lấy danh sách trạng thái & trạng thái hiện tại từ ViewBag (fallback nếu null)
+    var statuses = (ViewBag.Statuses as List<string>) ?? Enum.GetNames(typeof(TrangThaiDonHang)).ToList();
+    var currentStatus = ViewBag.CurrentStatus as string ?? "";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<!-- Lọc theo trạng thái -->
+<div class="mb-3">
+    <a asp-action="Index" asp-route-status=""
+       class="btn @(string.IsNullOrEmpty(currentStatus) ? "btn-primary" : "btn-outline-secondary")">Tất cả</a>
+
+    @foreach (var status in statuses)
+    {
+        var active = string.Equals(currentStatus, status, StringComparison.OrdinalIgnoreCase);
+        <a asp-action="Index" asp-route-status="@status"
+           class="btn @(active ? "btn-primary" : "btn-outline-secondary")">@status</a>
+    }
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Mã ĐH</th>
+            <th>Khách hàng</th>
+            <th>Ngày đặt</th>
+            <th class="text-end">Tổng tiền</th>
+            <th class="text-center">Trạng thái</th>
+            <th style="width: 320px;">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model ?? Enumerable.Empty<DonHang>())
+        {
+            <tr>
+                <td>#@item.MaDH</td>
+
+                <!-- Dùng đúng field của model: NguoiNhan, Phone -->
+                <td>
+                    <div>@(item.NguoiNhan ?? "(không có tên)")</div>
+                    <div class="text-muted" style="font-size:12px">@item.Phone</div>
+                </td>
+
+                <td>@item.NgayDH.ToString("dd/MM/yyyy HH:mm")</td>
+                <td class="text-end">@item.TongTien.ToString("N0") VNĐ</td>
+
+                <td class="text-center">
+                    <span class="badge bg-info text-dark">@item.TrangThai</span>
+                </td>
+
+                <td>
+                    <!-- Form cập nhật trạng thái: tên tham số phải trùng action UpdateStatus(int id, string nextStatus) -->
+                    <form asp-action="UpdateStatus" method="post" class="d-flex align-items-center gap-2">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@item.MaDH" />
+                        <select name="nextStatus" class="form-select form-select-sm w-auto">
+                            @foreach (var status in statuses)
+                            {
+                                var selected = string.Equals(item.TrangThai.ToString(), status, StringComparison.OrdinalIgnoreCase);
+                                <option value="@status" selected="@(selected)">@status</option>
+                            }
+                        </select>
+
+                        <button type="submit" class="btn btn-sm btn-primary">Cập nhật</button>
+                        <a asp-action="Details" asp-route-id="@item.MaDH" class="btn btn-sm btn-secondary">Chi tiết</a>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

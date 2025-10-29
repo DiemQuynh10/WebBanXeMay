@@ -1,0 +1,214 @@
+﻿@model List<WebBanXeMay.Models.ViewModels.CartItem>
+@{
+    ViewData["Title"] = "Giỏ hàng";
+    var allChecked = true;
+}
+<section class="max-w-4xl mx-auto px-4 py-6">
+    <h1 class="text-xl font-semibold mb-4">Giỏ hàng</h1>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="p-6 bg-white rounded-xl shadow text-center">
+            Giỏ hàng trống.
+            <a href="/" class="text-orange-600 underline ml-1">Mua sắm ngay</a>
+        </div>
+    }
+    else
+    {
+        <div class="bg-white rounded-xl shadow divide-y">
+            <div class="flex items-center gap-3 p-4">
+                <input id="check-all" type="checkbox" class="h-4 w-4" checked />
+                <label for="check-all" class="font-medium">Tất cả</label>
+                <div class="ml-auto text-sm">Tạm tính: <span id="selected-total" class="font-semibold"></span></div>
+            </div>
+
+            @foreach (var item in Model)
+            {
+                <div class="p-4 grid grid-cols-[24px_80px_1fr_auto] gap-3 items-center">
+                    <input type="checkbox" class="row-check h-4 w-4" checked data-id="@item.MaSP" data-price="@item.Gia" data-qty="@item.SoLuong" />
+                    <img src="@(string.IsNullOrWhiteSpace(item.ImageUrl) ? Url.Content("~/images/hero-showroom.jpg") : Url.Content(item.ImageUrl))" class="w-20 h-20 object-cover rounded-md border" />
+                    <div>
+                        <div class="font-medium line-clamp-1">@item.TenSP</div>
+                        <div class="text-sm text-gray-500 mt-1">@item.Gia.ToString("#,0")đ</div>
+                        <button class="text-red-600 text-sm mt-1 remove-btn" data-id="@item.MaSP">Xóa</button>
+                    </div>
+                    <div class="justify-self-end flex items-center gap-2">
+                        <button class="qty-btn px-2 py-1 border rounded" data-id="@item.MaSP" data-delta="-1">-</button>
+                        <input class="w-12 text-center border rounded qty-input" value="@item.SoLuong" data-id="@item.MaSP" />
+                        <button class="qty-btn px-2 py-1 border rounded" data-id="@item.MaSP" data-delta="1">+</button>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="sticky bottom-0 left-0 right-0 bg-white mt-4 p-4 flex items-center gap-3 rounded-xl shadow">
+            <div class="text-sm">Đã chọn: <span id="selected-count">0</span></div>
+            <div class="ml-auto text-right">
+                <div class="text-sm">Tổng thanh toán:</div>
+                <div class="text-lg font-semibold"><span id="footer-total" class="cart-total">0đ</span></div>
+            </div>
+            <button id="buy-btn"
+                    type="button"
+                    class="px-5 py-3 rounded-lg bg-orange-600 text-white disabled:opacity-50"
+                    onclick="return window.__buyNow();">
+                Mua hàng (0)
+            </button>
+
+
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script>
+        // ===== helpers =====
+        const formatVND = n => (Number(n)||0).toLocaleString('vi-VN') + 'đ';
+
+        // ===== tính lại tổng khi tick chọn =====
+        function recalcSelected(){
+          const checks = [...document.querySelectorAll('.row-check')];
+          const selected = checks.filter(c => c.checked);
+          const total = selected.reduce((s,c)=>
+            s + (Number(c.dataset.price)||0) * (Number(c.dataset.qty)||1), 0);
+
+          const elSelCount = document.getElementById('selected-count');
+          const elSelTotal = document.getElementById('selected-total');
+          const btnBuy     = document.getElementById('buy-btn');
+          const footerTot  = document.getElementById('footer-total');
+
+          if (elSelCount) elSelCount.textContent = selected.length;
+          if (elSelTotal) elSelTotal.textContent = formatVND(total);
+          if (btnBuy){
+            btnBuy.textContent = `Mua hàng (${selected.length})`;
+            btnBuy.disabled = selected.length === 0;
+          }
+          if (footerTot) footerTot.textContent = formatVND(total);
+        }
+
+        // Check all
+        document.getElementById('check-all')?.addEventListener('change', e=>{
+          document.querySelectorAll('.row-check').forEach(c => c.checked = e.target.checked);
+          recalcSelected();
+        });
+        // Tick từng dòng
+        document.querySelectorAll('.row-check').forEach(c => c.addEventListener('change', recalcSelected));
+
+        // ===== cập nhật số lượng (POST /Cart/UpdateJson) =====
+                async function updateQty(id, qty){
+          const res = await fetch('/Cart/UpdateJson', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',          // <-- gửi JSON
+              'Accept': 'application/json',
+              'RequestVerificationToken': getToken()       // anti-forgery từ _Layout
+            },
+            body: JSON.stringify({ maSP: id, quantity: Math.max(0, qty) })
+          });
+
+          if (!res.ok) { console.error('Update thất bại', res.status); return; }
+
+          const data = await res.json();
+          if (data?.ok) {
+            const rowChk = document.querySelector(`.row-check[data-id="${id}"]`);
+            if (rowChk) rowChk.dataset.qty = String(qty);
+
+            const qtyInput = document.querySelector(`.qty-input[data-id="${id}"]`);
+            if (qtyInput) qtyInput.value = String(qty);
+
+            if (qty <= 0) rowChk?.closest('.p-4.grid')?.remove();
+
+            if (window.Cart?.refreshBadge) window.Cart.refreshBadge();
+            recalcSelected();
+          }
+        }
+
+
+        // Nút +/- số lượng
+        document.querySelectorAll('.qty-btn').forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const id = btn.dataset.id;
+            const delta = parseInt(btn.dataset.delta, 10) || 0;
+            const input = document.querySelector(`.qty-input[data-id="${id}"]`);
+            const current = parseInt(input?.value || '1', 10) || 1;
+            updateQty(id, current + delta);
+          });
+        });
+
+        // Gõ tay số lượng
+        document.querySelectorAll('.qty-input').forEach(inp=>{
+          inp.addEventListener('change', ()=>{
+            const id = inp.dataset.id;
+            const val = Math.max(0, parseInt(inp.value || '1', 10) || 0);
+            updateQty(id, val);
+          });
+        });
+
+        // ===== xóa 1 dòng (POST /Cart/RemoveJson) =====
+               document.querySelectorAll('.remove-btn').forEach(btn=>{
+          btn.addEventListener('click', async ()=>{
+            const id = btn.dataset.id;
+
+            const res = await fetch('/Cart/RemoveJson', {
+              method:'POST',
+              headers:{
+                'Content-Type':'application/json',        // <-- gửi JSON
+                'Accept':'application/json',
+                'RequestVerificationToken': getToken()
+              },
+              body: JSON.stringify({ maSP: id })
+            });
+
+            if (!res.ok) { console.error('Remove thất bại', res.status); return; }
+
+            const data = await res.json();
+            if (data?.ok){
+              btn.closest('.p-4.grid')?.remove();
+              if (window.Cart?.refreshBadge) window.Cart.refreshBadge();
+              recalcSelected();
+            }
+          });
+        });
+
+
+        // ===== khởi động =====
+        document.addEventListener('DOMContentLoaded', ()=>{
+          recalcSelected();
+          if (window.Cart?.refreshBadge) window.Cart.refreshBadge();
+        });
+               // ===== nút Mua hàng -> /checkout?ids=1,2,3 =====
+              document.getElementById('buy-btn')?.addEventListener('click', (e) => {
+          e.preventDefault();        // chặn submit form
+          e.stopPropagation();       // chặn nổi bọt
+
+          const ids = [...document.querySelectorAll('.row-check:checked')]
+            .map(c => c.dataset.id)
+            .filter(Boolean)
+            .join(',');
+
+          if (!ids) { alert('Vui lòng chọn sản phẩm.'); return; }
+
+          // chuyển đến trang checkout của bạn (CheckoutController: [Route("checkout")])
+          window.location.assign('/checkout?ids=' + encodeURIComponent(ids));
+        });
+
+
+        // (khuyến nghị) set trạng thái check-all theo tick hiện tại
+        function syncCheckAll(){
+          const checks = [...document.querySelectorAll('.row-check')];
+          const checked = checks.filter(c=>c.checked).length;
+          const all = document.getElementById('check-all');
+          if (!all) return;
+          all.checked = checked === checks.length && checks.length > 0;
+          all.indeterminate = checked > 0 && checked < checks.length;
+        }
+
+        // gọi lại mỗi lần tính tổng
+        const _recalcSelectedOrig = recalcSelected;
+        recalcSelected = function(){
+          _recalcSelectedOrig();
+          syncCheckAll();
+        };
+
+    </script>
+
+}

@@ -1,0 +1,141 @@
+﻿@model WebBanXeMay.Models.ViewModels.CheckoutVM
+@{
+    ViewData["Title"] = "Thanh toán";
+    var items = (List<WebBanXeMay.Models.ViewModels.CartItem>)ViewBag.Items;
+    var subTotal = (decimal)ViewBag.SubTotal;
+    var shipping = (decimal)ViewBag.Shipping;
+    var total = (decimal)ViewBag.Total;
+    var ids = (string)ViewBag.Ids;
+}
+
+<section class="mx-auto max-w-6xl px-4 py-6">
+    <!-- Breadcrumb -->
+    <nav class="mb-6 text-sm text-gray-500">
+        <ol class="flex items-center gap-2">
+            <li><a href="/" class="hover:text-pink-600">Trang chủ</a></li>
+            <li>›</li>
+            <li><a href="/cart" class="hover:text-pink-600">Giỏ hàng</a></li>
+            <li>›</li>
+            <li class="text-gray-900 font-medium">Thanh toán</li>
+        </ol>
+    </nav>
+
+    <h1 class="text-2xl font-bold mb-4">Thanh toán</h1>
+
+    @if (!User.Identity?.IsAuthenticated ?? true)
+    {
+        <div class="mb-5 rounded-xl border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm">
+            Bạn đã có tài khoản?
+            <a class="underline text-blue-700"
+               href="/Identity/Account/Login?returnUrl=@Uri.EscapeDataString($"/checkout?ids={ids}")">Đăng nhập</a>
+            hoặc
+            <a class="underline text-blue-700"
+               href="/Identity/Account/Register?returnUrl=@Uri.EscapeDataString($"/checkout?ids={ids}")">Đăng ký</a>
+            để tiếp tục đặt hàng.
+        </div>
+    }
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- LEFT: form -->
+        <div class="lg:col-span-2">
+            <div class="rounded-2xl border bg-white shadow-sm">
+                <div class="border-b px-5 py-4">
+                    <h2 class="text-lg font-semibold">Thông tin nhận hàng</h2>
+                </div>
+                <div class="px-5 py-4">
+                    <form asp-controller="Checkout" asp-action="PlaceOrder" method="post" class="space-y-4">
+                        <input type="hidden" name="ids" value="@ids" />
+                        <div asp-validation-summary="ModelOnly" class="text-sm text-red-600 mb-2"></div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Họ tên người nhận</label>
+                            <input asp-for="NguoiNhan" class="w-full rounded-lg border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+                            <span asp-validation-for="NguoiNhan" class="text-xs text-red-600"></span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Số điện thoại</label>
+                                <input asp-for="Phone" class="w-full rounded-lg border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500" />
+                                <span asp-validation-for="Phone" class="text-xs text-red-600"></span>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-1">Phương thức thanh toán</label>
+                                <input value="Thanh toán khi nhận hàng (COD)" disabled
+                                       class="w-full cursor-not-allowed rounded-lg border bg-gray-50 px-3 py-2 text-gray-600" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-1">Địa chỉ</label>
+                            <textarea asp-for="DiaChi" rows="3" class="w-full rounded-lg border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500"></textarea>
+                            <span asp-validation-for="DiaChi" class="text-xs text-red-600"></span>
+                        </div>
+
+                        <div class="mt-2 flex items-center justify-between rounded-xl bg-pink-50 px-4 py-3">
+                            <div class="text-sm">
+                                <div class="font-medium">Phương thức: <span class="text-pink-600">COD</span></div>
+                                <div class="text-gray-600">Giá sẽ được xác nhận lại khi đặt hàng.</div>
+                            </div>
+                            <button type="submit"
+                                    class="rounded-xl bg-pink-600 px-6 py-3 text-white font-semibold hover:bg-pink-700 transition">
+                                Đặt hàng
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: order summary -->
+        <aside class="lg:col-span-1">
+            <div class="rounded-2xl border bg-white shadow-sm lg:sticky lg:top-24">
+                <div class="border-b px-5 py-4">
+                    <h2 class="text-lg font-semibold">Đơn hàng của bạn</h2>
+                </div>
+
+                <div class="px-5 py-4 space-y-4">
+                    <!-- items -->
+                    <div class="space-y-3">
+                        @foreach (var it in items)
+                        {
+                            <div class="flex items-center gap-3">
+                                <img src="@(string.IsNullOrWhiteSpace(it.ImageUrl) ? Url.Content("~/images/hero-showroom.jpg") : Url.Content(it.ImageUrl))"
+                                     class="h-16 w-16 rounded-lg border object-cover" />
+                                <div class="min-w-0 flex-1">
+                                    <div class="truncate font-medium">@it.TenSP</div>
+                                    <div class="text-sm text-gray-500">x @it.SoLuong</div>
+                                </div>
+                                <div class="text-sm font-semibold whitespace-nowrap">@((it.Gia * it.SoLuong).ToString("n0")) đ</div>
+                            </div>
+                        }
+                    </div>
+
+                    <hr class="my-2" />
+
+                    <!-- totals -->
+                    <div class="space-y-2 text-sm">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Tạm tính</span>
+                            <span class="font-medium">@subTotal.ToString("n0") đ</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-600">Phí ship</span>
+                            <span class="font-medium">@(shipping == 0 ? "0 đ (Miễn phí)" : shipping.ToString("n0") + " đ")</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t">
+                            <span class="text-base font-semibold">Tổng</span>
+                            <span class="text-base font-semibold text-pink-600">@total.ToString("n0") đ</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-gray-500">* Miễn phí vận chuyển cho đơn từ 20.000.000đ.</div>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

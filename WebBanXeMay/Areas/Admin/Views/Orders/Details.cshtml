@@ -1,0 +1,93 @@
+﻿@model WebBanXeMay.Areas.Admin.ViewModels.OrderDetailViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết Đơn hàng #" + Model.OrderId;
+}
+
+<h1 class="h3 mb-2 text-gray-800">@ViewData["Title"]</h1>
+<p class="mb-4">Xem lại thông tin chi tiết của đơn hàng.</p>
+
+<div class="row">
+    <!-- Cột thông tin khách hàng và giao hàng -->
+    <div class="col-lg-4">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Thông tin Khách hàng & Giao hàng</h6>
+            </div>
+            <div class="card-body">
+                <dl>
+                    <dt>Khách hàng</dt>
+                    <dd>@Model.CustomerName</dd>
+
+                    <dt>Ngày đặt hàng</dt>
+                    <dd>@Model.OrderDate.ToString("HH:mm, dd/MM/yyyy")</dd>
+
+                    <dt>Trạng thái</dt>
+                    <dd><span class="badge badge-info">@Model.Status</span></dd>
+
+                    <hr />
+
+                    <dt>Người nhận</dt>
+                    <dd>@Model.ShippingRecipient</dd>
+
+                    <dt>Địa chỉ giao</dt>
+                    <dd>@Model.ShippingAddress</dd>
+
+                    <dt>Số điện thoại</dt>
+                    <dd>@Model.ShippingPhone</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cột chi tiết các sản phẩm trong đơn hàng -->
+    <div class="col-lg-8">
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Các sản phẩm trong đơn hàng</h6>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th class="text-center">Số lượng</th>
+                                <th class="text-end">Đơn giá</th>
+                                <th class="text-end">Thành tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model.Items)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <img src="@item.ImageUrl" style="width: 50px; height: 50px; object-fit: cover;" class="me-3 rounded" />
+                                            <span>@item.ProductName</span>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">@item.Quantity</td>
+                                    <td class="text-end">@item.UnitPrice.ToString("N0") VNĐ</td>
+                                    <td class="text-end">@item.TotalPrice.ToString("N0") VNĐ</td>
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr class="font-weight-bold">
+                                <td colspan="3" class="text-end">Tổng cộng:</td>
+                                <td class="text-end text-danger">@Model.TotalAmount.ToString("N0") VNĐ</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-2">
+    <a asp-action="Index" class="btn btn-secondary">
+        <i class="fas fa-arrow-left"></i> Quay lại danh sách
+    </a>
+</div>

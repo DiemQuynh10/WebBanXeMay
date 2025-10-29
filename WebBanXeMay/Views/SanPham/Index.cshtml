@@ -1,0 +1,31 @@
+﻿@using Azure.Core
+@model IEnumerable<WebBanXeMay.Models.SanPham>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var brands = (IEnumerable<WebBanXeMay.Models.ThuongHieu>)ViewBag.Brands;
+    var loais = (IEnumerable<WebBanXeMay.Models.Loai>)ViewBag.Loais;
+    var currentRequest = Context.Request; // lấy Request hiện tại
+}
+
+<h1 class="text-2xl font-bold text-pink-600 mb-4">Sản phẩm</h1>
+
+<form method="get" class="grid md:grid-cols-4 gap-3 mb-6">
+    <select name="brand" class="border rounded-xl px-3 py-2">
+        <option value="">— Thương hiệu —</option>
+        @foreach (var b in brands)
+        {
+            <option value="@b.Slug" selected="@(currentRequest.Query["brand"] == b.Slug)">@b.TenTH</option>
+        }
+    </select>
+    <select name="loai" class="border rounded-xl px-3 py-2">
+        <option value="">— Loại xe —</option>
+        @foreach (var l in loais)
+        {
+            <option value="@l.Slug" selected="@(currentRequest.Query["loai"] == l.Slug)">@l.TenLoai</option>
+        }
+    </select>
+    <input name="q" value="@currentRequest.Query["q"]" placeholder="Tìm kiếm…" class="border rounded-xl px-3 py-2" />
+    <button class="bg-pink-600 text-white rounded-xl px-4">Lọc</button>
+</form>
+
+@await Html.PartialAsync("_ProductCardGrid", Model)

@@ -1,0 +1,64 @@
+﻿@model IEnumerable<WebBanXeMay.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Danh sách Sản phẩm";
+}
+
+<!-- Page Heading -->
+<h1 class="h3 mb-2 text-gray-800">@ViewData["Title"]</h1>
+<p class="mb-4">
+    Quản lý tất cả sản phẩm trong hệ thống. Bạn có thể thêm, sửa, xóa sản phẩm tại đây.
+    <a asp-action="Create" class="btn btn-primary btn-sm">
+        <i class="fas fa-plus"></i> Thêm sản phẩm mới
+    </a>
+</p>
+
+
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Bảng dữ liệu sản phẩm</h6>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>Hình ảnh</th>
+                        <th>Tên sản phẩm</th>
+                        <th>Hãng xe</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-center">
+                                <img src="@item.ImageUrl" width="100" alt="Hình ảnh sản phẩm" />
+                            </td>
+                            <td>@item.TenSP</td>
+                            <td>@(item.ThuongHieu?.TenTH ?? "(Chưa có)")</td>
+
+                            <td>@item.Gia.ToString("N0") VNĐ</td>
+                            <td>@item.SoLuong</td>
+                            <td class="text-center">
+                                <a asp-action="Edit" asp-route-id="@item.MaSP" class="btn btn-warning btn-sm me-1">Sửa</a>
+                                <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-info btn-sm me-1">Chi tiết</a>
+
+                                <form asp-action="Delete" asp-route-id="@item.MaSP" method="post" class="d-inline"
+                                      onsubmit="return confirm('Xóa sản phẩm này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                </form>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

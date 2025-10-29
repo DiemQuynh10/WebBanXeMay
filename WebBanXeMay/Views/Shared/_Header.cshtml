@@ -1,0 +1,248 @@
+﻿@* Header 2 tầng: Topbar (logo/slogan/search/liên hệ) + Navbar (menu/dropdown) *@
+@using WebBanXeMay.Models
+@inject Microsoft.AspNetCore.Identity.SignInManager<ApplicationUser> SignInManager
+@inject Microsoft.AspNetCore.Identity.UserManager<ApplicationUser> UserManager
+
+<div class="border-b bg-white">
+
+    <!-- Topbar -->
+    <div class="container mx-auto px-4 py-3 grid grid-cols-2 lg:grid-cols-[220px_1fr_420px] gap-4 items-center">
+        <!-- Logo -->
+        <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3">
+            <img src="/images/logo-moto.png" alt="Motorbike Store" class="h-10 w-10 object-contain">
+            <div class="leading-tight">
+                <div class="text-lg font-bold text-pink-600">Xe Máy</div>
+                <div class="text-[13px] italic text-gray-500">Tự hào mang giá trị sử dụng đến với khách hàng</div>
+            </div>
+        </a>
+
+        <!-- Search (desktop) -->
+        <form asp-controller="SanPham" asp-action="Index" method="get" class="hidden md:flex items-stretch">
+            <input name="q" type="search" placeholder="Tìm kiếm..."
+                   class="flex-1 rounded-l-xl border border-pink-300/70 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+            <button type="submit" class="px-4 rounded-r-xl bg-pink-600 text-white hover:bg-pink-700">🔍</button>
+        </form>
+
+        <!-- Contact -->
+        <div class="flex flex-col w-full text-sm">
+            <div class="flex items-center gap-2 mb-2 w-full">
+                <span class="text-pink-600">📞</span>
+                <div class="flex-1">
+                    <div class="font-semibold text-pink-600">0976 555 223</div>
+                    <div class="text-gray-500">Hotline tư vấn</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mb-2 w-full">
+                <span class="text-pink-600">✉️</span>
+                <div class="flex-1">
+                    <div class="font-medium">muabanxemay@gmail.com</div>
+                    <div class="text-gray-500">Email</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 w-full">
+                <span class="text-pink-600">📍</span>
+                <div class="flex-1">
+                    <div class="font-medium">441 Lĩnh Nam Hoàng Mai Hà Nội</div>
+                    <div class="text-gray-500">Hà Nội</div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Search (mobile) -->
+        <form asp-controller="SanPham" asp-action="Index" method="get" class="md:hidden col-span-2">
+            <div class="flex">
+                <input name="q" type="search" placeholder="Tìm kiếm..."
+                       class="flex-1 rounded-l-xl border border-pink-300/70 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-pink-400">
+                <button class="px-4 rounded-r-xl bg-pink-600 text-white">🔍</button>
+            </div>
+        </form>
+    </div>
+
+
+    <!-- Navbar -->
+    <nav class="bg-pink-600 text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between">
+
+                <!-- left: main menu -->
+                <ul class="hidden md:flex gap-1">
+                    <li>
+                        <a asp-controller="Home" asp-action="Index"
+                           class="px-4 py-3 inline-block rounded-lg hover:bg-pink-700 @(ViewContext.RouteData.Values["controller"]?.ToString()=="Home"?"bg-pink-700":"")">
+                            Trang chủ
+                        </a>
+                    </li>
+
+                    <!-- HONDA -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">
+                            HONDA ▾
+                        </a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition
+                        absolute left-0 top-full z-20 w-[520px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <div class="grid grid-cols-2 gap-4 uppercase text-sm tracking-wide">
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="wave">Wave</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="vision">Vision</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="airblade">Air Blade</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="winnerx">Winner X</a></li>
+                                </ul>
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="sh">SH</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="future">Future</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="lead">Lead</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="honda" asp-route-model="pcx">PCX</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- YAMAHA -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">
+                            YAMAHA ▾
+                        </a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition
+                        absolute left-0 top-full z-20 w-[520px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <div class="grid grid-cols-2 gap-4 uppercase text-sm tracking-wide">
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="exciter">Exciter</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="sirius">Sirius</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="jupiter">Jupiter</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="nvx">NVX</a></li>
+                                </ul>
+                                <ul class="space-y-2">
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="janus">Janus</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="grande">Grande</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="r15">R15</a></li>
+                                    <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="yamaha" asp-route-model="mt15">MT-15</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <!-- PIAGGIO / SYM / SUZUKI (tương tự) -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">PIAGGIO ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="piaggio" asp-route-model="liberty">Liberty</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="piaggio" asp-route-model="medley">Medley</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="piaggio" asp-route-model="zip">Zip</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="piaggio" asp-route-model="vespa">Vespa</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- SYM -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">SYM ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="sym" asp-route-model="galaxy">Galaxy</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="sym" asp-route-model="star">Star SR</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="sym" asp-route-model="elegant">Elegant</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="sym" asp-route-model="husky">Husky</a></li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <!-- SUZUKI -->
+                    <li class="group relative">
+                        <a class="px-4 py-3 inline-flex items-center gap-2 hover:bg-pink-700 rounded-lg" href="javascript:void(0)">SUZUKI ▾</a>
+                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition absolute left-0 top-full z-20 w-[420px] bg-white text-gray-700 shadow-xl rounded-xl p-4">
+                            <ul class="grid grid-cols-2 gap-2 uppercase text-sm">
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="suzuki" asp-route-model="raider">Raider</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="suzuki" asp-route-model="address">Address</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="suzuki" asp-route-model="burgman">Burgman</a></li>
+                                <li><a class="hover:text-pink-600" asp-controller="SanPham" asp-action="Index" asp-route-brand="suzuki" asp-route-model="gsx">GSX</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+
+                <!-- right: actions -->
+                <div class="hidden md:flex items-center gap-4">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <span class="text-white/90">Xin chào, @User.Identity!.Name</span>
+
+                        <!-- Đăng xuất: Default Identity UI dùng Razor Pages -->
+                        <form asp-area="Identity" asp-page="/Account/Logout"
+                              asp-route-returnUrl="@(Context.Request.Path + Context.Request.QueryString)"
+                              method="post" class="inline">
+                            <button type="submit" class="hover:underline">Đăng xuất</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="hover:underline" href="/Identity/Account/Login">Đăng nhập</a>
+                        <a class="hover:underline" href="/Identity/Account/Register">Đăng ký</a>
+                    }
+
+                    <a asp-controller="Cart" asp-action="Index" class="relative">
+                        Giỏ hàng
+                        <span id="cart-badge"
+                              class="ml-1 inline-flex items-center justify-center text-xs font-bold bg-white text-pink-600 rounded-full w-5 h-5">0</span>
+                    </a>
+                </div>
+
+            </div>
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="md:hidden hidden py-2 space-y-2">
+                <a asp-controller="Home" asp-action="Index" class="block px-3 py-2 rounded-lg hover:bg-pink-700">Trang chủ</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Honda">Honda</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Yamaha">Yamaha</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=Suzuki">Suzuki</a>
+                <a class="block px-3 py-2 rounded-lg hover:bg-pink-700" href="~/Product?brand=SYM">SYM</a>
+            </div>
+        </div>
+    </nav>
+</div>
+
+<!--Giỏ hàng-->
+@inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
+@{
+    var tokens = Antiforgery.GetAndStoreTokens(Context);
+}
+<input type="hidden" id="__RequestVerificationToken" value="@tokens.RequestToken" />
+
+<!-- Mini Cart Panel -->
+<div id="mini-cart-panel"
+     class="fixed right-4 top-16 w-96 max-w-[95vw] bg-white rounded-xl shadow-2xl border border-pink-100 hidden z-[9999]">
+    <div class="p-4 border-b flex items-center justify-between">
+        <div class="font-semibold text-pink-600">Giỏ hàng</div>
+        <button onclick="window.Cart.closeMiniCart()" class="text-gray-500 hover:text-pink-600">✕</button>
+    </div>
+    <div id="mini-cart-body" class="max-h-[60vh] overflow-auto p-3 text-sm"></div>
+    <div class="p-4 border-t space-y-3">
+        <div class="flex items-center justify-between">
+            <span class="font-medium">Tổng:</span>
+            <span id="mini-cart-total" class="font-bold text-pink-600">0 ₫</span>
+        </div>
+        <div class="flex gap-2">
+            <a href="/Cart" class="w-1/2 text-center py-2 rounded-lg border border-pink-500 text-pink-600 hover:bg-pink-50">Xem giỏ</a>
+            <a href="/Checkout" class="w-1/2 text-center py-2 rounded-lg bg-orange-500 text-white hover:bg-orange-600">Thanh toán</a>
+        </div>
+    </div>
+</div>
+<script src="~/js/cart.js" asp-append-version="true"></script>
+
+@section Scripts{
+<script>
+    window.Cart = window.Cart || {};
+    window.Cart.refreshBadge = async function(){
+      try{
+        const res = await fetch('/Cart/Count');
+        if(!res.ok) return;
+        const data = await res.json();
+        const b = document.getElementById('cart-badge');
+        if (b) b.textContent = (data?.count ?? 0);
+      }catch{}
+    };
+    document.addEventListener('DOMContentLoaded', ()=> {
+      if (window.Cart.refreshBadge) window.Cart.refreshBadge();
+    });
+</script>
+}
