@@ -69,10 +69,20 @@
                         @Html.AntiForgeryToken()
                         <input type="hidden" name="id" value="@item.MaDH" />
                         <select name="nextStatus" class="form-select form-select-sm w-auto">
-                            @foreach (var status in statuses)
+                            @{
+                                var statusList = statuses;
+                                var currentIndex = statusList.IndexOf(item.TrangThai.ToString());
+                            }
+                            @foreach (var status in statusList)
                             {
-                                var selected = string.Equals(item.TrangThai.ToString(), status, StringComparison.OrdinalIgnoreCase);
-                                <option value="@status" selected="@(selected)">@status</option>
+                                var thisIndex = statusList.IndexOf(status);
+
+                                // ✅ Chỉ hiển thị trạng thái hiện tại hoặc sau nó
+                                if (thisIndex >= currentIndex)
+                                {
+                                    var selected = string.Equals(item.TrangThai.ToString(), status, StringComparison.OrdinalIgnoreCase);
+                                    <option value="@status" selected="@(selected)">@status</option>
+                                }
                             }
                         </select>
 

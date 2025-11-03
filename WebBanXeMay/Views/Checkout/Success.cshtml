@@ -1,5 +1,5 @@
 ﻿@model WebBanXeMay.Models.DonHang
-@using WebBanXeMay.Helpers   <!-- dùng ToLabel() / ToBadgeClass() nếu đã tạo -->
+@using WebBanXeMay.Helpers
 @{
     ViewData["Title"] = "Đặt hàng thành công";
 }
@@ -20,24 +20,23 @@
         <!-- Header -->
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 border-b px-5 py-4">
             <div>
-                <h1 class="text-xl md:text-2xl font-bold">
-                    🎉 Đặt hàng thành công!
-                </h1>
+                <h1 class="text-xl md:text-2xl font-bold">🎉 Đặt hàng thành công!</h1>
                 <div class="mt-1 text-sm text-gray-600">
                     Mã đơn: <span class="font-semibold">#@Model.MaDH</span>
                     · Ngày: <span class="font-medium">@Model.NgayDH.ToString("dd/MM/yyyy HH:mm")</span>
                 </div>
             </div>
             <div>
-                <!-- nếu có extension badge -->
-                <span class="@(Model.TrangThai.GetType().Name != null ? (Model.TrangThai as WebBanXeMay.Models.TrangThaiDonHang?).Value.ToBadgeClass() : "badge bg-success")">
+                <!-- Badge trạng thái -->
+                <span class="inline-flex items-center rounded-full px-3 py-1 text-sm font-medium
+                             border bg-pink-50 text-pink-700 border-pink-200">
                     @Model.TrangThai.ToLabel()
                 </span>
             </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 px-5 py-6">
-            <!-- LEFT: info -->
+            <!-- LEFT -->
             <div class="lg:col-span-2 space-y-6">
                 <!-- Recipient -->
                 <div class="rounded-xl border px-4 py-4">
@@ -55,28 +54,40 @@
                     <div class="px-4 py-3 border-b">
                         <h2 class="text-lg font-semibold">Chi tiết đơn hàng</h2>
                     </div>
-                    <div class="divide-y">
-                        <div class="hidden md:grid grid-cols-12 gap-3 px-4 py-2 text-sm text-gray-500">
-                            <div class="col-span-7">Sản phẩm</div>
-                            <div class="col-span-2 text-center">SL</div>
-                            <div class="col-span-1 text-right">Giá</div>
-                            <div class="col-span-2 text-right">Thành tiền</div>
-                        </div>
 
+                    <!-- Header row: dùng cùng grid với các dòng -->
+                    <div class="hidden md:grid px-4 py-2 text-sm text-gray-500 border-b
+                                grid-cols-[minmax(0,1fr)_88px_160px_160px]">
+                        <div class="pr-3">Sản phẩm</div>
+                        <div class="text-center">SL</div>
+                        <div class="text-right">Giá</div>
+                        <div class="text-right">Thành tiền</div>
+                    </div>
+
+                    <div class="divide-y">
                         @foreach (var ct in Model.ChiTietDHs)
                         {
-                            <div class="grid grid-cols-12 gap-3 px-4 py-3">
-                                <div class="col-span-12 md:col-span-7">
+                            <div class="px-4 py-3 gap-3
+                                        grid grid-cols-12 md:gap-0
+                                        md:grid-cols-[minmax(0,1fr)_88px_160px_160px]">
+                                <!-- Tên sp -->
+                                <div class="col-span-12 md:col-span-1 pr-3">
                                     <div class="font-medium">@ct.SanPham?.TenSP</div>
                                 </div>
-                                <div class="col-span-6 md:col-span-2 md:text-center">
+
+                                <!-- SL -->
+                                <div class="col-span-6 md:col-span-1 text-left md:text-center">
                                     x @ct.SoLuong
                                 </div>
-                                <div class="col-span-6 md:col-span-1 md:text-right">
-                                    @ct.Gia.ToString("n0") đ
+
+                                <!-- Giá -->
+                                <div class="col-span-6 md:col-span-1 md:text-right whitespace-nowrap tabular-nums">
+                                    @ct.Gia.ToString("n0")<span class="ml-1">đ</span>
                                 </div>
-                                <div class="col-span-12 md:col-span-2 md:text-right font-semibold">
-                                    @((ct.Gia * ct.SoLuong).ToString("n0")) đ
+
+                                <!-- Thành tiền -->
+                                <div class="col-span-12 md:col-span-1 md:text-right font-semibold whitespace-nowrap tabular-nums">
+                                    @((ct.Gia * ct.SoLuong).ToString("n0"))<span class="ml-1">đ</span>
                                 </div>
                             </div>
                         }
@@ -88,9 +99,13 @@
             <aside class="lg:col-span-1">
                 <div class="rounded-xl border px-4 py-4 lg:sticky lg:top-24">
                     <h3 class="text-lg font-semibold mb-3">Tổng thanh toán</h3>
-                    <div class="flex items-center justify-between text-base">
+
+                    <!-- Căn phải khớp lề phải bảng ở trái -->
+                    <div class="flex items-center justify-between text-base pr-4">
                         <span class="font-semibold">Tổng</span>
-                        <span class="font-bold text-pink-600">@Model.TongTien.ToString("n0") đ</span>
+                        <span class="font-bold text-pink-600 whitespace-nowrap tabular-nums">
+                            @Model.TongTien.ToString("n0") đ
+                        </span>
                     </div>
 
                     <div class="mt-5 grid grid-cols-1 gap-2">

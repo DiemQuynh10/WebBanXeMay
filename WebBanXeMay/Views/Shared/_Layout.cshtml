@@ -8,41 +8,32 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>@title</title>
 
-    <!-- Tailwind (tạm dùng CDN cho nhanh) -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Styles của dự án -->
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
     @RenderSection("Head", required: false)
     @RenderSection("Styles", required: false)
 </head>
-<body class="min-h-screen bg-gray-50 text-gray-900">
-    <!-- Header -->
-    <header class="bg-white shadow-sm">
+<body class="min-h-screen bg-gray-50 text-gray-900 flex flex-col">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
         @await Html.PartialAsync("_Header")
     </header>
 
-    <!-- Nội dung chính -->
-    <main class="container mx-auto px-4 py-6">
+    <main class="container mx-auto px-4 py-6 flex-1">
         @RenderBody()
     </main>
 
-    <!-- Footer -->
     <footer class="bg-white border-t">
         @await Html.PartialAsync("_Footer")
     </footer>
 
-    <!-- ========= AUTH WIRING (THÊM MỚI) ========= -->
-    <!-- Cờ xác thực để JS đọc -->
     <input id="__isAuth" type="hidden" value="@(User?.Identity?.IsAuthenticated == true ? "1" : "0")" />
 
-    <!-- Form ẩn để lấy Anti-Forgery Token cho AJAX -->
     <form id="__af" method="post" class="hidden">
         @Html.AntiForgeryToken()
     </form>
 
-    <!-- Modal yêu cầu đăng nhập -->
     <div id="auth-modal" class="fixed inset-0 hidden items-center justify-center z-50">
         <div class="absolute inset-0 bg-black/40"></div>
         <div class="relative bg-white rounded-2xl shadow-xl max-w-sm w-[92%] p-5">
@@ -57,34 +48,10 @@
             </div>
         </div>
     </div>
-    <!-- ========= AUTH WIRING ========= -->
-    <!-- Cờ xác thực để JS đọc -->
-    <input id="__isAuth" type="hidden" value="@(User?.Identity?.IsAuthenticated == true ? "1" : "0")" />
 
-    <!-- Form ẩn để lấy Anti-Forgery Token cho AJAX -->
-    <form id="__af" method="post" class="hidden">
-        @Html.AntiForgeryToken()
-    </form>
-
-    <!-- Modal yêu cầu đăng nhập -->
-    <div id="auth-modal" class="fixed inset-0 hidden items-center justify-center z-50">
-        <div class="absolute inset-0 bg-black/40"></div>
-        <div class="relative bg-white rounded-2xl shadow-xl max-w-sm w-[92%] p-5">
-            <h3 class="text-lg font-semibold mb-2">Cần đăng nhập</h3>
-            <p class="text-sm text-gray-600 mb-4">
-                Bạn cần đăng nhập để dùng giỏ hàng và thanh toán.
-            </p>
-            <div class="flex gap-2 justify-end">
-                <button id="auth-cancel" type="button" class="px-3 py-2 rounded-lg border">Để sau</button>
-                <a id="auth-login" class="px-3 py-2 rounded-lg bg-pink-600 text-white">Đăng nhập</a>
-                <a id="auth-register" class="px-3 py-2 rounded-lg bg-gray-900 text-white">Đăng ký</a>
-            </div>
-        </div>
-    </div>
-    <!-- ===== Flyout mini-cart (góc trái) ===== -->
     <div id="mini-cart-flyout"
          class="fixed left-4 bottom-4 z-[70] w-[320px] sm:w-[360px]
-            translate-x-[-400px] opacity-0 transition-all duration-300">
+                translate-x-[-400px] opacity-0 transition-all duration-300">
         <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl border">
             <div class="px-4 py-3 border-b flex items-center justify-between">
                 <div class="font-semibold text-pink-600">Đã thêm vào giỏ</div>
@@ -92,7 +59,6 @@
             </div>
 
             <div class="p-3 space-y-3 max-h-[220px] overflow-auto" id="mc-items">
-                <!-- item rows sẽ được JS chèn -->
             </div>
 
             <div class="px-4 pb-4 pt-2">
@@ -108,138 +74,141 @@
         </div>
     </div>
 
-
-    <!-- ========= /AUTH WIRING ========= -->
-    <!-- ===== Scripts: ĐÚNG THỨ TỰ ===== -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
     <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
 
-    <!-- Script chung của dự án -->
     <script src="~/js/site.js" asp-append-version="true"></script>
 
-    <!-- ========= AUTH JS CHUNG ========= -->
     <script>
         // ==== Helpers (DUY NHẤT ở layout; KHÔNG khai báo lại ở view con) ====
-        function isAuth(){
-          const el = document.getElementById('__isAuth');
-          // fallback true để không chặn nhầm nếu vì lý do gì đó element chưa render
-          return el ? (el.value === '1') : true;
+        function isAuth() {
+            const el = document.getElementById('__isAuth');
+            return el ? (el.value === '1') : true;
         }
-        function currReturnUrl(){ return encodeURIComponent(location.pathname + location.search); }
+        function currReturnUrl() { return encodeURIComponent(location.pathname + location.search); }
 
-        function getToken(){
-          // Lấy anti-forgery token từ form ẩn
-          return document.getElementById('__af')
-            ?.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
+        function getToken() {
+            return document.getElementById('__af')
+                ?.querySelector('input[name="__RequestVerificationToken"]')?.value ?? '';
         }
 
         // Modal open/close + set link
         const __modal = document.getElementById('auth-modal');
-        function openAuthModal(targetUrl){
-          const ret = targetUrl ? encodeURIComponent(targetUrl) : currReturnUrl();
-          document.getElementById('auth-login').href    = `/Identity/Account/Login?returnUrl=${ret}`;
-          document.getElementById('auth-register').href = `/Identity/Account/Register?returnUrl=${ret}`;
-          __modal.classList.remove('hidden'); __modal.classList.add('flex');
+        function openAuthModal(targetUrl) {
+            const ret = targetUrl ? encodeURIComponent(targetUrl) : currReturnUrl();
+            document.getElementById('auth-login').href = `/Identity/Account/Login?returnUrl=${ret}`;
+            document.getElementById('auth-register').href = `/Identity/Account/Register?returnUrl=${ret}`;
+            __modal.classList.remove('hidden'); __modal.classList.add('flex');
         }
-        function closeAuthModal(){ __modal.classList.add('hidden'); __modal.classList.remove('flex'); }
+        function closeAuthModal() { __modal.classList.add('hidden'); __modal.classList.remove('flex'); }
         document.getElementById('auth-cancel')?.addEventListener('click', closeAuthModal);
-        __modal?.addEventListener('click', (e)=>{ if(e.target === __modal) closeAuthModal(); });
+        __modal?.addEventListener('click', (e) => { if (e.target === __modal) closeAuthModal(); });
 
-        // Chỉ chặn khi CHƯA đăng nhập; đã đăng nhập thì cho qua (không can thiệp)
-        document.addEventListener('click', function(e){
-          const el = e.target.closest('[data-requires-auth]');
-          if(!el) return;
-          if(isAuth()) return; // đã login -> KHÔNG chặn
+        // Global click handler
+        document.addEventListener('click', function (e) {
+            const el = e.target.closest('[data-requires-auth]');
+            if (!el) return;
+            if (isAuth()) return; // đã login -> KHÔNG chặn
 
-          e.preventDefault();
-          const to = el.getAttribute('data-redirect-to'); // ví dụ "/cart" hoặc "/checkout?ids=..."
-          openAuthModal(to || null);
+            e.preventDefault();
+            const to = el.getAttribute('data-redirect-to');
+            openAuthModal(to || null);
         });
 
-        // fetchAuth: tự thêm token + đánh dấu AJAX + tự xử lý 401 (nhờ cấu hình Cookie OnRedirectToLogin)
-        window.fetchAuth = async function(url, init){
-          const headers = new Headers(init?.headers || {});
-          if(!headers.has('RequestVerificationToken'))
-            headers.set('RequestVerificationToken', getToken());
-          if(!headers.has('Accept'))
-            headers.set('Accept','application/json');
-          if(!headers.has('X-Requested-With'))
-            headers.set('X-Requested-With','XMLHttpRequest');
+        // fetchAuth wrapper
+        window.fetchAuth = async function (url, init) {
+            const headers = new Headers(init?.headers || {});
+            if (!headers.has('RequestVerificationToken'))
+                headers.set('RequestVerificationToken', getToken());
+            if (!headers.has('Accept'))
+                headers.set('Accept', 'application/json');
+            if (!headers.has('X-Requested-With'))
+                headers.set('X-Requested-With', 'XMLHttpRequest');
 
-          const res = await fetch(url, { ...init, headers });
+            const res = await fetch(url, { ...init, headers });
 
-          // Nếu middleware trả về 401 cho AJAX -> chuyển đến trang login
-          if(res.status === 401){
-            location.href = `/Identity/Account/Login?returnUrl=${currReturnUrl()}`;
-            throw new Error('Unauthorized');
-          }
-          return res;
+            if (res.status === 401) {
+                location.href = `/Identity/Account/Login?returnUrl=${currReturnUrl()}`;
+                throw new Error('Unauthorized');
+            }
+            return res;
         };
 
-        // postJsonAuth: gọi POST JSON, nếu chưa login -> mở modal (KHÔNG gửi request)
-        window.postJsonAuth = async function(url, data){
-          if(!isAuth()){
-            openAuthModal();
-            return null;
-          }
-          return fetchAuth(url, {
-            method:'POST',
-            headers:{ 'Content-Type':'application/json' },
-            body: JSON.stringify(data||{})
-          });
+        // postJsonAuth wrapper
+        window.postJsonAuth = async function (url, data) {
+            if (!isAuth()) {
+                openAuthModal();
+                return null;
+            }
+            return fetchAuth(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data || {})
+            });
         };
-                let __mcTimer = null;
-        function mcClose(){
-          const box = document.getElementById('mini-cart-flyout');
-          if(!box) return;
-          box.classList.add('translate-x-[-400px]','opacity-0');
-          box.classList.remove('translate-x-0','opacity-100');
-          if(__mcTimer){ clearTimeout(__mcTimer); __mcTimer = null; }
+
+        // Mini-cart logic
+        let __mcTimer = null;
+        function mcClose() {
+            const box = document.getElementById('mini-cart-flyout');
+            if (!box) return;
+            box.classList.add('translate-x-[-400px]', 'opacity-0');
+            box.classList.remove('translate-x-0', 'opacity-100');
+            if (__mcTimer) { clearTimeout(__mcTimer); __mcTimer = null; }
         }
-        function mcOpen(){
-          const box = document.getElementById('mini-cart-flyout');
-          if(!box) return;
-          box.classList.remove('translate-x-[-400px]','opacity-0');
-          box.classList.add('translate-x-0','opacity-100');
-          if(__mcTimer){ clearTimeout(__mcTimer); }
-          __mcTimer = setTimeout(mcClose, 4000); // tự ẩn sau 4s
+        function mcOpen() {
+            const box = document.getElementById('mini-cart-flyout');
+            if (!box) return;
+            box.classList.remove('translate-x-[-400px]', 'opacity-0');
+            box.classList.add('translate-x-0', 'opacity-100');
+            if (__mcTimer) { clearTimeout(__mcTimer); }
+            __mcTimer = setTimeout(mcClose, 4000); // tự ẩn sau 4s
         }
-        document.addEventListener('click', e=>{
-          if(e.target.matches('[data-mc-close]')) mcClose();
+        document.addEventListener('click', e => {
+            if (e.target.matches('[data-mc-close]')) mcClose();
         });
 
-        // Render 1 item row
-        function mcItemRow({image, name, price, qty}){
-          const img = image || '';
-          const p   = (price||0).toLocaleString('vi-VN') + ' ₫';
-          return `
-            <div class="flex gap-3 items-center">
-              <img src="${img}" class="w-14 h-14 rounded-lg object-cover border" alt="">
-              <div class="flex-1 min-w-0">
-                <div class="text-sm font-medium line-clamp-2">${name||''}</div>
-                <div class="text-xs text-gray-500 mt-0.5">SL: ${qty||1} • ${p}</div>
-              </div>
-            </div>`;
+        function mcItemRow({ image, name, price, qty }) {
+            const img = image || '';
+            const p = (price || 0).toLocaleString('vi-VN') + ' ₫';
+            return `
+                <div class="flex gap-3 items-center">
+                    <img src="${img}" class="w-14 h-14 rounded-lg object-cover border" alt="">
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium line-clamp-2">${name || ''}</div>
+                        <div class="text-xs text-gray-500 mt-0.5">SL: ${qty || 1} • ${p}</div>
+                    </div>
+                </div>`;
         }
 
-        // API mở popup từ trang con
-        window.showMiniCart = function(opts){
-          // opts: { id, items:[{image,name,price,qty}], cartTotal }
-          document.getElementById('mc-items').innerHTML =
-            (opts.items||[]).slice(0,3).map(mcItemRow).join('');
-          document.getElementById('mc-total').textContent =
-            (opts.cartTotal||0).toLocaleString('vi-VN') + ' ₫';
-          document.getElementById('mc-checkout').href = '/checkout?ids=' + (opts.id||'');
-          mcOpen();
+        window.showMiniCart = function (opts) {
+            document.getElementById('mc-items').innerHTML =
+                (opts.items || []).slice(0, 3).map(mcItemRow).join('');
+            document.getElementById('mc-total').textContent =
+                (opts.cartTotal || 0).toLocaleString('vi-VN') + ' ₫';
+            document.getElementById('mc-checkout').href = '/checkout?ids=' + (opts.id || '');
+            mcOpen();
         }
     </script>
-
-
-    <!-- ========= /AUTH JS CHUNG ========= -->
-    <!-- View con chèn thêm script (phải ĐỂ SAU block trên để dùng được các hàm) -->
     @await RenderSectionAsync("Scripts", required: false)
 
+    <script>
+        window.Cart = window.Cart || {};
+        window.Cart.refreshBadge = async function () {
+            try {
+                const res = await fetch('/Cart/Count');
+                if (!res.ok) return;
+                const data = await res.json();
+                const b = document.getElementById('cart-badge');
+                if (b) b.textContent = (data?.count ?? 0);
+            } catch { }
+        };
+        // Chạy ngay khi DOM tải xong
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.Cart.refreshBadge) window.Cart.refreshBadge();
+        });
+    </script>
 
     <noscript>
         <div class="fixed bottom-4 left-1/2 -translate-x-1/2 bg-red-600 text-white px-4 py-2 rounded-lg shadow">

@@ -17,6 +17,7 @@ namespace WebBanXeMay.Models
 
         public DbSet<Cart> Carts => Set<Cart>();
         public DbSet<CartLine> CartLines => Set<CartLine>();
+        public DbSet<UuDai> UuDai { get; set; }
         protected override void OnModelCreating(ModelBuilder b)
         {
             base.OnModelCreating(b);

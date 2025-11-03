@@ -17,7 +17,7 @@ namespace WebBanXeMay.Areas.Admin.ViewModels
         public int SoLuong { get; set; }
 
         public string? MoTa { get; set; } // Thêm dấu ? cho thuộc tính không bắt buộc
-        public string? CC { get; set; }   // Thêm dấu ? cho thuộc tính không bắt buộc
+        public short? CC { get; set; }   // Thêm dấu ? cho thuộc tính không bắt buộc
         public string? ImageUrl { get; set; } // Thêm dấu ? cho thuộc tính không bắt buộc
 
         public IFormFile? NewImageFile { get; set; }

@@ -4,32 +4,84 @@
     ViewData["Title"] = "Danh sách Sản phẩm";
 }
 
-<!-- Page Heading -->
-<h1 class="h3 mb-2 text-gray-800">@ViewData["Title"]</h1>
-<p class="mb-4">
-    Quản lý tất cả sản phẩm trong hệ thống. Bạn có thể thêm, sửa, xóa sản phẩm tại đây.
-    <a asp-action="Create" class="btn btn-primary btn-sm">
-        <i class="fas fa-plus"></i> Thêm sản phẩm mới
+<!-- Thông báo thành công -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert" style="position: fixed; top: 20px; right: 20px; z-index: 1050; min-width: 250px;">
+        <strong></strong> @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <script>
+        // Ẩn sau 4 giây
+        setTimeout(function() {
+            var alertEl = document.querySelector('.alert');
+            if(alertEl){
+                alertEl.classList.remove('show');
+                alertEl.classList.add('hide');
+            }
+        }, 4000);
+    </script>
+}
+
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-0 text-gray-800">@ViewData["Title"]</h1>
+    <a asp-action="Create" class="btn btn-primary btn-icon-split btn-sm">
+        <span class="icon text-white-50">
+            <i class="fas fa-plus"></i>
+        </span>
+        <span class="text">Thêm sản phẩm mới</span>
     </a>
-</p>
+</div>
 
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">Bộ lọc</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="form-row">
+                <div class="form-group col-md-5">
+                    <label class="control-label">Tìm kiếm</label>
+                    <input name="q" value="@ViewBag.CurrentSearch" type="search" placeholder="Nhập tên sản phẩm..." class="form-control" />
+                </div>
+                <div class="form-group col-md-3">
+                    <label class="control-label">Loại xe</label>
+                    <select name="maLoai" asp-items="@ViewBag.LoaiList" class="form-control">
+                        <option value="">-- Tất cả loại --</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-3">
+                    <label class="control-label">Hãng xe</label>
+                    <select name="maTH" asp-items="@ViewBag.THList" class="form-control">
+                        <option value="">-- Tất cả hãng --</option>
+                    </select>
+                </div>
+                <div class="form-group col-md-1 d-flex align-items-end">
+                    <button type="submit" class="btn btn-info btn-block">Lọc</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
 
-<!-- DataTales Example -->
 <div class="card shadow mb-4">
     <div class="card-header py-3">
         <h6 class="m-0 font-weight-bold text-primary">Bảng dữ liệu sản phẩm</h6>
     </div>
     <div class="card-body">
         <div class="table-responsive">
-            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                <thead>
+<table class="table table-bordered table-striped" id="dataTable" width="100%" cellspacing="0">
+                <thead class="thead-light">
                     <tr>
                         <th>Hình ảnh</th>
                         <th>Tên sản phẩm</th>
                         <th>Hãng xe</th>
                         <th>Giá</th>
                         <th>Số lượng</th>
-                        <th></th>
+                        <th class="text-right">Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -37,28 +89,119 @@
                     {
                         <tr>
                             <td class="text-center">
-                                <img src="@item.ImageUrl" width="100" alt="Hình ảnh sản phẩm" />
+                                <img src="@(string.IsNullOrEmpty(item.ImageUrl) ? "https://via.placeholder.com/100x75.png?text=No+Image" : item.ImageUrl)"
+                                     alt="@item.TenSP"
+                                     style="width: 100px; height: auto; object-fit: contain; border-radius: 5px;" />
                             </td>
-                            <td>@item.TenSP</td>
-                            <td>@(item.ThuongHieu?.TenTH ?? "(Chưa có)")</td>
-
+                            <td>
+                                <strong>@item.TenSP</strong>
+                                <br />
+                                <small class="text-muted">Loại: @item.Loai?.TenLoai</small>
+                            </td>
+                            <td>@item.ThuongHieu?.TenTH</td>
                             <td>@item.Gia.ToString("N0") VNĐ</td>
                             <td>@item.SoLuong</td>
-                            <td class="text-center">
-                                <a asp-action="Edit" asp-route-id="@item.MaSP" class="btn btn-warning btn-sm me-1">Sửa</a>
-                                <a asp-action="Details" asp-route-id="@item.MaSP" class="btn btn-info btn-sm me-1">Chi tiết</a>
+                            <td class="text-right">
+                                <div class="btn-group" role="group">
+                                    <!-- Nút sửa với icon Unicode -->
+                                    <a asp-action="Edit" asp-route-id="@item.MaSP" class="btn btn-warning btn-sm" title="Sửa">
+                                        ✎ Sửa
+                                    </a>
 
-                                <form asp-action="Delete" asp-route-id="@item.MaSP" method="post" class="d-inline"
-                                      onsubmit="return confirm('Xóa sản phẩm này?');">
-                                    @Html.AntiForgeryToken()
-                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
-                                </form>
+                                    <!-- Nút xóa với icon Unicode -->
+                                    <form asp-action="Delete" asp-route-id="@item.MaSP" method="post" class="d-inline"
+                                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa sản phẩm này?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm" title="Xóa">
+                                            🗑️ Xóa
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
-
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
+
+        @* Phân trang *@
+        @{
+            int totalPages = ViewBag.TotalPages ?? 1;
+            int currentPage = ViewBag.PageIndex ?? 1;
+            int totalItems = ViewBag.TotalItems ?? 0;
+
+            var routeData = new Dictionary<string, string>
+                {{ "q", ViewBag.CurrentSearch?.ToString() ?? "" },
+                { "maLoai", ViewBag.CurrentLoai?.ToString() ?? "" },
+                { "maTH", ViewBag.CurrentTH?.ToString() ?? "" }
+                };
+        }
+
+        @if (totalPages > 1)
+        {
+            <div class="row mt-4">
+                <div class="col-sm-12 col-md-5">
+                    <div class="dataTables_info" role="status" aria-live="polite">
+                        Hiển thị <strong>@Model.Count()</strong> trong tổng số <strong>@totalItems</strong> sản phẩm
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-7">
+                    <nav aria-label="Page navigation">
+                        <ul class="pagination justify-content-end">
+                            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index"
+                                   asp-all-route-data="routeData"
+                                   asp-route-page="@(currentPage - 1)">« Trước</a>
+                            </li>
+
+                            @{
+                                int startPage = Math.Max(1, currentPage - 2);
+                                int endPage = Math.Min(totalPages, currentPage + 2);
+
+                                if (currentPage <= 3) { endPage = Math.Min(totalPages, 5); }
+                                if (currentPage > totalPages - 3) { startPage = Math.Max(1, totalPages - 4); }
+                            }
+
+                            @if (startPage > 1)
+                            {
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-all-route-data="routeData" asp-route-page="1">1</a>
+                                </li>
+                                @if (startPage > 2)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                            }
+
+                            @for (int i = startPage; i <= endPage; i++)
+                            {
+                                <li class="page-item @(i == currentPage ? "active" : "")">
+                                    <a class="page-link" asp-action="Index"
+                                       asp-all-route-data="routeData"
+                                       asp-route-page="@i">@i</a>
+                                </li>
+                            }
+
+                            @if (endPage < totalPages)
+                            {
+                                @if (endPage < totalPages - 1)
+                                {
+                                    <li class="page-item disabled"><span class="page-link">...</span></li>
+                                }
+                                <li class="page-item">
+                                    <a class="page-link" asp-action="Index" asp-all-route-data="routeData" asp-route-page="@totalPages">@totalPages</a>
+                                </li>
+                            }
+
+                            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                                <a class="page-link" asp-action="Index"
+                                   asp-all-route-data="routeData"
+                                   asp-route-page="@(currentPage + 1)">Sau »</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        }
     </div>
 </div>

@@ -1,0 +1,135 @@
+﻿@{
+    ViewData["Title"] = "Dashboard - Quản trị bán xe máy";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <h2 class="text-primary mb-4">📊 Bảng điều khiển quản trị</h2>
+
+    <!-- 4 ô thống kê -->
+    <div class="row text-center mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card bg-primary text-white shadow p-3">
+                <h6>Tổng xe máy</h6>
+                <h3>@ViewBag.TongXe</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-success text-white shadow p-3">
+                <h6>Doanh thu hoàn tất</h6>
+                <h3>@String.Format("{0:N0} ₫", ViewBag.DoanhThu)</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-warning text-dark shadow p-3">
+                <h6>Đơn hàng chờ xác nhận</h6>
+                <h3>@ViewBag.DonHangCho</h3>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card bg-info text-white shadow p-3">
+                <h6>Khách hàng</h6>
+                <h3>@ViewBag.KhachHang</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="card p-4 shadow">
+                <h5 class="mb-3">📈 Doanh thu theo tháng</h5>
+                <canvas id="chartDoanhThu"></canvas>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-4 shadow">
+                <h5 class="mb-3">🧩 Tình trạng đơn hàng</h5>
+                <canvas id="chartTrangThai"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top 5 xe bán chạy -->
+    <div class="card p-4 shadow mb-4">
+        <h5 class="mb-3">🏍️ Top 5 xe bán chạy nhất</h5>
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Tên xe</th>
+                    <th class="text-end">Số lượng bán</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ViewBag.TopXe)
+                {
+                    <tr>
+                        <td>@item.TenSP</td>
+                        <td class="text-end">@item.TongSoLuong</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 5 đơn hàng mới nhất -->
+    <div class="card p-4 shadow mb-4">
+        <h5 class="mb-3">🕒 5 đơn hàng mới nhất</h5>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Mã ĐH</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dh in ViewBag.DonMoi)
+                {
+                    <tr>
+                        <td>@dh.MaDH</td>
+                        <td>@dh.User?.TenHienThi</td>
+                        <td>@dh.NgayDH.ToString("dd/MM/yyyy")</td>
+                        <td>@String.Format("{0:N0} ₫", dh.TongTien)</td>
+                        <td>@dh.TrangThai</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        new Chart(document.getElementById('chartDoanhThu'), {
+            type: 'bar',
+            data: {
+                labels: [@Html.Raw(ViewBag.Labels)],
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: [@Html.Raw(ViewBag.Values)],
+                    backgroundColor: 'rgba(54,162,235,0.7)',
+                    borderColor: 'rgba(54,162,235,1)',
+                    borderWidth: 1
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+
+        new Chart(document.getElementById('chartTrangThai'), {
+            type: 'pie',
+            data: {
+                labels: [@Html.Raw(ViewBag.TrangThaiLabel)],
+                datasets: [{
+                    data: [@Html.Raw(ViewBag.TrangThaiValue)],
+                    backgroundColor: [
+                        '#007bff', '#28a745', '#ffc107', '#17a2b8', '#dc3545'
+                    ]
+                }]
+            }
+        });
+    </script>
+}

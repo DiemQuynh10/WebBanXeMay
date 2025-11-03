@@ -186,7 +186,31 @@
                         <span id="cart-badge"
                               class="ml-1 inline-flex items-center justify-center text-xs font-bold bg-white text-pink-600 rounded-full w-5 h-5">0</span>
                     </a>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <a asp-area="Admin" asp-controller="Home" asp-action="Index"
+                           class="px-3 py-2 rounded-lg bg-pink-700 text-white text-sm font-medium hover:bg-pink-800"
+                           title="Đi đến trang quản trị">
+                            Quản trị
+                        </a>
+                    }
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <a href="/orders" class="relative flex items-center gap-2 group">
+                            <span class="hidden sm:inline">Đơn hàng</span>
+                            <!-- Tổng số đơn -->
+                            <span id="orders-badge"
+                                  class="ml-1 inline-flex items-center justify-center text-xs font-bold
+                     bg-white text-pink-600 rounded-full w-5 h-5 hidden">0</span>
+                            <!-- Đơn chờ xác nhận (chấm nhỏ) -->
+                            <span id="orders-pending"
+                                  title="Chờ xác nhận"
+                                  class="absolute -top-1 -right-2 w-2.5 h-2.5 rounded-full bg-amber-500 ring-2 ring-pink-600 hidden"></span>
+                        </a>
+                    }
+
                 </div>
+
 
             </div>
             <!-- Mobile menu -->
@@ -229,20 +253,45 @@
 </div>
 <script src="~/js/cart.js" asp-append-version="true"></script>
 
-@section Scripts{
-<script>
-    window.Cart = window.Cart || {};
-    window.Cart.refreshBadge = async function(){
-      try{
-        const res = await fetch('/Cart/Count');
-        if(!res.ok) return;
-        const data = await res.json();
-        const b = document.getElementById('cart-badge');
-        if (b) b.textContent = (data?.count ?? 0);
-      }catch{}
-    };
-    document.addEventListener('DOMContentLoaded', ()=> {
-      if (window.Cart.refreshBadge) window.Cart.refreshBadge();
-    });
-</script>
+@section Scripts {
+    <script>
+        window.Cart = window.Cart || {};
+
+        window.Cart.refreshBadge = async function(){
+          try{
+            const res = await fetch('/Cart/Count');
+            if(!res.ok) return;
+            const data = await res.json();
+            const b = document.getElementById('cart-badge');
+            if (b) b.textContent = (data?.count ?? 0);
+          }catch{}
+        };
+
+        // ===== ĐƠN HÀNG =====
+        window.refreshOrdersBadge = async function(){
+          try{
+            const res = await fetch('/orders/count'); // endpoint trong OrdersController
+            if(!res.ok) return;
+            const data = await res.json();
+            const elTotal = document.getElementById('orders-badge');
+            const elPending = document.getElementById('orders-pending');
+
+            if(elTotal){
+              const total = data?.total ?? 0;
+              if(total > 0){ elTotal.textContent = total; elTotal.classList.remove('hidden'); }
+              else { elTotal.classList.add('hidden'); }
+            }
+            if(elPending){
+              const pending = data?.pending ?? 0;
+              if(pending > 0) elPending.classList.remove('hidden');
+              else elPending.classList.add('hidden');
+            }
+          }catch{}
+        };
+
+        document.addEventListener('DOMContentLoaded', ()=>{
+          if (window.Cart.refreshBadge) window.Cart.refreshBadge();
+          if (window.refreshOrdersBadge) window.refreshOrdersBadge();
+        });
+    </script>
 }

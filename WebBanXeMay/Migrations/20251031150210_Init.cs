@@ -52,6 +52,21 @@ namespace WebBanXeMay.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Carts",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<string>(type: "nvarchar(450)", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Carts", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Loais",
                 columns: table => new
                 {
@@ -77,6 +92,23 @@ namespace WebBanXeMay.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ThuongHieus", x => x.MaTH);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "TuVans",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    HoTen = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    SoDienThoai = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NoiDung = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NgayGui = table.Column<DateTime>(type: "datetime2", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_TuVans", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -211,6 +243,30 @@ namespace WebBanXeMay.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "CartLines",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    CartId = table.Column<int>(type: "int", nullable: false),
+                    MaSP = table.Column<int>(type: "int", nullable: false),
+                    SoLuong = table.Column<int>(type: "int", nullable: false),
+                    Gia = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    TenSP = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ImageUrl = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CartLines", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_CartLines_Carts_CartId",
+                        column: x => x.CartId,
+                        principalTable: "Carts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "SanPhams",
                 columns: table => new
                 {
@@ -273,6 +329,43 @@ namespace WebBanXeMay.Migrations
                         onDelete: ReferentialAction.Restrict);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "UuDai",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    TenUuDai = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: false),
+                    MoTa = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
+                    HinhAnhUrl = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    LoaiKM = table.Column<int>(type: "int", nullable: false),
+                    GiaTri = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    NgayBatDau = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    NgayKetThuc = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    SanPhamId = table.Column<int>(type: "int", nullable: true),
+                    LoaiId = table.Column<int>(type: "int", nullable: true),
+                    ThuongHieuId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_UuDai", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_UuDai_Loais_LoaiId",
+                        column: x => x.LoaiId,
+                        principalTable: "Loais",
+                        principalColumn: "MaLoai");
+                    table.ForeignKey(
+                        name: "FK_UuDai_SanPhams_SanPhamId",
+                        column: x => x.SanPhamId,
+                        principalTable: "SanPhams",
+                        principalColumn: "MaSP");
+                    table.ForeignKey(
+                        name: "FK_UuDai_ThuongHieus_ThuongHieuId",
+                        column: x => x.ThuongHieuId,
+                        principalTable: "ThuongHieus",
+                        principalColumn: "MaTH");
+                });
+
             migrationBuilder.CreateIndex(
                 name: "IX_AspNetRoleClaims_RoleId",
                 table: "AspNetRoleClaims",
@@ -311,6 +404,17 @@ namespace WebBanXeMay.Migrations
                 column: "NormalizedUserName",
                 unique: true,
                 filter: "[NormalizedUserName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_CartLines_CartId",
+                table: "CartLines",
+                column: "CartId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Carts_UserId",
+                table: "Carts",
+                column: "UserId",
+                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_ChiTietDHs_MaDH_MaSP",
@@ -355,6 +459,21 @@ namespace WebBanXeMay.Migrations
                 table: "ThuongHieus",
                 column: "Slug",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UuDai_LoaiId",
+                table: "UuDai",
+                column: "LoaiId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UuDai_SanPhamId",
+                table: "UuDai",
+                column: "SanPhamId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_UuDai_ThuongHieuId",
+                table: "UuDai",
+                column: "ThuongHieuId");
         }
 
         /// <inheritdoc />
@@ -376,10 +495,22 @@ namespace WebBanXeMay.Migrations
                 name: "AspNetUserTokens");
 
             migrationBuilder.DropTable(
+                name: "CartLines");
+
+            migrationBuilder.DropTable(
                 name: "ChiTietDHs");
 
             migrationBuilder.DropTable(
+                name: "TuVans");
+
+            migrationBuilder.DropTable(
+                name: "UuDai");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
+
+            migrationBuilder.DropTable(
+                name: "Carts");
 
             migrationBuilder.DropTable(
                 name: "DonHangs");

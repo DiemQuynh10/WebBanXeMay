@@ -84,7 +84,6 @@ namespace WebBanXeMay.Controllers
             return Json(new { items, total });
         }
 
-        // ===== AddJson (AJAX) – yêu cầu đăng nhập, nhận JSON body =====
         [Authorize]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
@@ -92,12 +91,29 @@ namespace WebBanXeMay.Controllers
         {
             var qty = input.quantity < 1 ? 1 : input.quantity;
 
+            // Lấy sản phẩm (AsNoTracking để đọc nhẹ)
             var sp = await _db.SanPhams.AsNoTracking()
                                        .FirstOrDefaultAsync(x => x.MaSP == input.maSP, ct);
             if (sp == null) return NotFound();
 
+            // 1) Hết hàng => chặn
+            if (sp.SoLuong <= 0)
+                return BadRequest(new { ok = false, message = "Sản phẩm đã hết hàng." });
+
             var cart = await GetOrCreateCartAsync(UserId!, ct);
+
+            // Số đang có trong giỏ
             var line = cart.Items.FirstOrDefault(i => i.MaSP == input.maSP);
+            var dangTrongGio = line?.SoLuong ?? 0;
+
+            // 2) Vượt tồn kho => chặn
+            if (dangTrongGio + qty > sp.SoLuong)
+            {
+                var conLai = Math.Max(0, sp.SoLuong - dangTrongGio);
+                return BadRequest(new { ok = false, message = $"Chỉ còn {conLai} chiếc trong kho." });
+            }
+
+            // 3) Hợp lệ => thêm/cộng dồn
             if (line == null)
             {
                 cart.Items.Add(new CartLine
@@ -120,7 +136,7 @@ namespace WebBanXeMay.Controllers
             return Json(new { ok = true, count, total });
         }
 
-        // ===== UpdateJson (AJAX) – yêu cầu đăng nhập =====
+
         [Authorize]
         [HttpPost]
         [AutoValidateAntiforgeryToken]
@@ -128,18 +144,35 @@ namespace WebBanXeMay.Controllers
         {
             var cart = await GetOrCreateCartAsync(UserId!, ct);
             var line = cart.Items.FirstOrDefault(i => i.MaSP == input.maSP);
-            if (line != null)
+            if (line == null) return NotFound(new { ok = false, message = "Không tìm thấy dòng giỏ hàng." });
+
+            // Lấy tồn kho hiện tại
+            var sp = await _db.SanPhams.AsNoTracking()
+                                       .FirstOrDefaultAsync(x => x.MaSP == input.maSP, ct);
+            if (sp == null) return NotFound();
+
+            var newQty = input.quantity <= 0 ? 0 : input.quantity;
+
+            if (newQty == 0)
             {
-                if (input.quantity <= 0) _db.CartLines.Remove(line);
-                else line.SoLuong = input.quantity;
-                cart.UpdatedAt = DateTime.UtcNow;
-                await _db.SaveChangesAsync(ct);
+                _db.CartLines.Remove(line);
             }
+            else
+            {
+                if (newQty > sp.SoLuong)
+                    return BadRequest(new { ok = false, message = $"Chỉ còn {sp.SoLuong} chiếc trong kho." });
+
+                line.SoLuong = newQty;
+            }
+
+            cart.UpdatedAt = DateTime.UtcNow;
+            await _db.SaveChangesAsync(ct);
 
             var count = cart.Items.Sum(x => x.SoLuong);
             var total = cart.Items.Sum(x => x.Gia * x.SoLuong);
             return Json(new { ok = true, count, total });
         }
+
 
         // ===== RemoveJson (AJAX) – yêu cầu đăng nhập =====
         [Authorize]

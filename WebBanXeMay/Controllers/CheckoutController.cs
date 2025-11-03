@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 using WebBanXeMay.Data;
 using WebBanXeMay.Models;
 using WebBanXeMay.Models.ViewModels;
@@ -86,6 +87,7 @@ public class CheckoutController : Controller
         var uid = UserId!;
         var idList = ParseIds(ids);
 
+        // Lấy giỏ của user
         var cart = await _db.Carts
             .Include(c => c.Items)
             .FirstOrDefaultAsync(c => c.UserId == uid, ct);
@@ -93,6 +95,7 @@ public class CheckoutController : Controller
         if (cart == null || cart.Items.Count == 0)
             return RedirectToAction(nameof(Index), new { ids });
 
+        // Lấy các dòng được chọn để đặt (nếu ids rỗng thì lấy toàn bộ)
         var lines = (idList.Count == 0)
             ? cart.Items.ToList()
             : cart.Items.Where(i => idList.Contains(i.MaSP)).ToList();
@@ -100,6 +103,7 @@ public class CheckoutController : Controller
         if (lines.Count == 0)
             return RedirectToAction(nameof(Index), new { ids });
 
+        // Nếu form chưa hợp lệ -> render lại trang kèm giỏ
         if (!ModelState.IsValid)
         {
             var items0 = lines.Select(ToVM).ToList();
@@ -109,10 +113,11 @@ public class CheckoutController : Controller
             return View("Index", model);
         }
 
-        // Re-price + kiểm kho từ DB (đọc lại sản phẩm thật)
+        // ====== CHECK GIÁ & KHO (đọc lại sản phẩm thật) ======
         var maList = lines.Select(l => l.MaSP).Distinct().ToList();
-        var products = await _db.SanPhams.Where(sp => maList.Contains(sp.MaSP))
-                            .ToDictionaryAsync(sp => sp.MaSP, ct);
+        var products = await _db.SanPhams
+                                .Where(sp => maList.Contains(sp.MaSP))
+                                .ToDictionaryAsync(sp => sp.MaSP, ct);
 
         foreach (var line in lines)
         {
@@ -124,52 +129,98 @@ public class CheckoutController : Controller
         if (!ModelState.IsValid)
         {
             var items0 = lines.Select(ToVM).ToList();
-            var sub0 = items0.Sum(i => i.ThanhTien);
+            var sub0 = items0.Sum(i => i.Gia * i.SoLuong);
             var ship0 = CalcShipping(sub0);
             ViewBag.Items = items0; ViewBag.SubTotal = sub0; ViewBag.Shipping = ship0; ViewBag.Total = sub0 + ship0; ViewBag.Ids = ids;
             return View("Index", model);
         }
 
-        // Tính lại theo giá hiện tại 
+        // ====== TÍNH LẠI TỔNG THEO GIÁ HIỆN TẠI ======
         decimal sub = 0m;
         foreach (var line in lines)
             sub += products[line.MaSP].Gia * line.SoLuong;
         var shipping = CalcShipping(sub);
         var total = sub + shipping;
 
-        // Tạo đơn
-        var order = new DonHang
+        // ====== ĐẶT HÀNG AN TOÀN TRONG TRANSACTION (Serializable) ======
+        await using var tx = await _db.Database.BeginTransactionAsync(IsolationLevel.Serializable, ct);
+        try
         {
-            UserId = uid,
-            NgayDH = DateTime.Now,
-            TrangThai = TrangThaiDonHang.ChoXacNhan,
-            TongTien = total,
-            NguoiNhan = model.NguoiNhan,
-            Phone = model.Phone,
-            DiaChi = model.DiaChi
-        };
+            // Re-load sản phẩm trong cùng transaction để đảm bảo nhất quán
+            var productsTx = await _db.SanPhams
+                                      .Where(sp => maList.Contains(sp.MaSP))
+                                      .ToDictionaryAsync(sp => sp.MaSP, ct);
 
-        foreach (var line in lines)
-        {
-            var sp = products[line.MaSP];
-            sp.SoLuong -= line.SoLuong; 
-
-            order.ChiTietDHs.Add(new ChiTietDH
+            // Kiểm kho lần cuối (tránh race condition)
+            foreach (var line in lines)
             {
-                MaSP = sp.MaSP,
-                SoLuong = line.SoLuong,
-                Gia = sp.Gia // snapshot giá tại thời điểm đặt
-            });
+                var sp = productsTx[line.MaSP];
+                if (!sp.IsActive)
+                    throw new InvalidOperationException($"Sản phẩm {sp.TenSP} tạm ngừng bán.");
+                if (line.SoLuong > sp.SoLuong)
+                    throw new InvalidOperationException($"Sản phẩm {sp.TenSP} chỉ còn {sp.SoLuong} chiếc.");
+            }
+
+            // Tạo đơn
+            var order = new DonHang
+            {
+                UserId = uid,
+                NgayDH = DateTime.Now,
+                TrangThai = TrangThaiDonHang.ChoXacNhan,
+                TongTien = total,
+                NguoiNhan = model.NguoiNhan,
+                Phone = model.Phone,
+                DiaChi = model.DiaChi
+            };
+
+            // Trừ kho + thêm chi tiết đơn với snapshot giá
+            foreach (var line in lines)
+            {
+                var sp = productsTx[line.MaSP];
+
+                sp.SoLuong -= line.SoLuong;              // trừ kho
+                _db.SanPhams.Update(sp);
+
+                order.ChiTietDHs.Add(new ChiTietDH
+                {
+                    MaSP = sp.MaSP,
+                    SoLuong = line.SoLuong,
+                    Gia = sp.Gia // snapshot giá tại thời điểm đặt
+                });
+            }
+
+            _db.DonHangs.Add(order);
+
+            // Xoá các dòng đã mua khỏi giỏ
+            _db.CartLines.RemoveRange(lines);
+
+            await _db.SaveChangesAsync(ct);
+            await tx.CommitAsync(ct);
+
+            return RedirectToAction(nameof(Success), new { id = order.MaDH });
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await tx.RollbackAsync(ct);
+            ModelState.AddModelError("", "Kho vừa thay đổi, vui lòng thử lại.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            await tx.RollbackAsync(ct);
+            ModelState.AddModelError("", ex.Message);
+        }
+        catch
+        {
+            await tx.RollbackAsync(ct);
+            ModelState.AddModelError("", "Có lỗi khi đặt hàng. Vui lòng thử lại.");
         }
 
-        _db.DonHangs.Add(order);
-
-        // Xoá các dòng đã mua khỏi giỏ
-        _db.CartLines.RemoveRange(lines);
-
-        await _db.SaveChangesAsync(ct);
-
-        return RedirectToAction(nameof(Success), new { id = order.MaDH });
+        // Render lại trang checkout nếu lỗi
+        var items = lines.Select(ToVM).ToList();
+        var sub2 = items.Sum(i => i.Gia * i.SoLuong);
+        var ship2 = CalcShipping(sub2);
+        ViewBag.Items = items; ViewBag.SubTotal = sub2; ViewBag.Shipping = ship2; ViewBag.Total = sub2 + ship2; ViewBag.Ids = ids;
+        return View("Index", model);
     }
 
     // ===== GET /checkout/success/{id} =====

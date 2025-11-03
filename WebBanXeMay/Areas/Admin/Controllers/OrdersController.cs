@@ -26,7 +26,6 @@ namespace WebBanXeMay.Areas.Admin.Controllers
             }
 
             var orders = await q.OrderByDescending(d => d.NgayDH).ToListAsync();
-
             ViewBag.Statuses = Enum.GetNames(typeof(TrangThaiDonHang)).ToList();
             ViewBag.CurrentStatus = status ?? "";
             return View(orders);
@@ -51,12 +50,37 @@ namespace WebBanXeMay.Areas.Admin.Controllers
             var order = await _context.DonHangs.FirstOrDefaultAsync(d => d.MaDH == id);
             if (order == null) return NotFound();
 
-            if (!Enum.TryParse<TrangThaiDonHang>(nextStatus, ignoreCase: true, out var st))
+            // Danh sách trạng thái theo thứ tự hợp lệ
+            var statusOrder = new List<TrangThaiDonHang>
+     {
+         TrangThaiDonHang.ChoXacNhan,
+         TrangThaiDonHang.DangXuLy,
+         TrangThaiDonHang.DangGiao,
+         TrangThaiDonHang.HoanTat,
+         TrangThaiDonHang.DaHuy
+     };
+
+            // Parse trạng thái mới
+            if (!Enum.TryParse<TrangThaiDonHang>(nextStatus, ignoreCase: true, out var stMoi))
                 return BadRequest("Trạng thái không hợp lệ");
 
-            order.TrangThai = st;
+            // Lấy vị trí trong danh sách
+            int currentIndex = statusOrder.IndexOf(order.TrangThai);
+            int newIndex = statusOrder.IndexOf(stMoi);
+
+            // Kiểm tra nếu muốn quay lại trạng thái trước đó
+            if (newIndex < currentIndex)
+            {
+                TempData["Error"] = "❌ Không thể quay lại trạng thái trước!";
+                return RedirectToAction(nameof(Index), new { status = order.TrangThai.ToString() });
+            }
+
+            // Cho phép cập nhật (chuyển tiếp hoặc giữ nguyên)
+            order.TrangThai = stMoi;
             await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index), new { status = nextStatus });
+
+            TempData["Success"] = "✅ Cập nhật trạng thái thành công!";
+            return RedirectToAction(nameof(Index), new { status = stMoi.ToString() });
         }
     }
-}
+    }

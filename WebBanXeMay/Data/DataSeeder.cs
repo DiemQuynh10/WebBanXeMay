@@ -5,7 +5,7 @@ using WebBanXeMay.Models;
 namespace WebBanXeMay.Data
 {
     public static class DataSeeder
-    {  
+    {
         public static async Task SeedAsync(
             UserManager<ApplicationUser> userManager,
             RoleManager<IdentityRole> roleManager,
@@ -53,7 +53,64 @@ namespace WebBanXeMay.Data
                 );
                 await context.SaveChangesAsync();
             }
+            if (await context.UuDai.AnyAsync())
+            {
+                return; // Đã có data, không seed nữa
+            }
 
+            var deals = new List<UuDai>
+        {
+            // Deal 1: Giảm % cho 1 thương hiệu (ví dụ: Honda, giả sử ID=1)
+            new UuDai
+            {
+                TenUuDai = "Giảm 10% xe Honda",
+                MoTa = "Tri ân khách hàng, giảm ngay 10% khi mua bất kỳ xe nào của hãng Honda.",
+                HinhAnhUrl = "/images/deals/honda-deal.jpg", // Bạn tự thêm ảnh này vào wwwroot
+                LoaiKM = LoaiKhuyenMai.PhanTram,
+                GiaTri = 10,
+                NgayBatDau = DateTime.Now.AddDays(-5),
+                NgayKetThuc = DateTime.Now.AddDays(25),
+                ThuongHieuId = 1 // <-- ID của thương hiệu Honda trong DB của bạn
+            },
+            // Deal 2: Giảm tiền cho 1 sản phẩm (ví dụ: Exciter, giả sử ID=5)
+            new UuDai
+            {
+                TenUuDai = "Giảm 2.000.000đ cho Exciter",
+                MoTa = "Mua Yamaha Exciter 155 VVA ngay hôm nay, giảm trực tiếp 2 triệu đồng tiền mặt.",
+                HinhAnhUrl = "/images/deals/exciter-deal.jpg",
+                LoaiKM = LoaiKhuyenMai.SoTienGiam,
+                GiaTri = 2000000,
+                NgayBatDau = DateTime.Now,
+                NgayKetThuc = DateTime.Now.AddDays(30),
+                SanPhamId = 5 // <-- ID của sản phẩm Exciter trong DB của bạn
+            },
+            // Deal 3: Tặng quà cho 1 loại xe (ví dụ: Xe ga, giả sử ID=2)
+            new UuDai
+            {
+                TenUuDai = "Tặng Mũ bảo hiểm xịn",
+                MoTa = "Tặng 1 mũ bảo hiểm 3/4 trị giá 800.000đ khi mua bất kỳ dòng xe tay ga nào.",
+                HinhAnhUrl = "/images/deals/helmet-deal.jpg",
+                LoaiKM = LoaiKhuyenMai.QuaTang,
+                GiaTri = 1, // Giá trị 1 tượng trưng cho 1 món quà
+                NgayBatDau = DateTime.Now.AddDays(-2),
+                NgayKetThuc = DateTime.Now.AddDays(15),
+                LoaiId = 2 // <-- ID của Loại "Xe ga" trong DB của bạn
+            },
+            // Deal 4: Deal toàn cửa hàng
+            new UuDai
+            {
+                TenUuDai = "Miễn phí vận chuyển",
+                MoTa = "Miễn phí vận chuyển toàn quốc cho tất cả đơn hàng xe máy trong tháng này.",
+                HinhAnhUrl = "/images/deals/shipping-deal.jpg",
+                LoaiKM = LoaiKhuyenMai.QuaTang, // Có thể coi là "quà tặng"
+                GiaTri = 0,
+                NgayBatDau = DateTime.Now,
+                NgayKetThuc = DateTime.Now.AddMonths(1).AddDays(-DateTime.Now.Day + 1).AddDays(-1), // Hết tháng này
+                SanPhamId = null,
+                LoaiId = null,
+                ThuongHieuId = null
+            }
+        };
             // 5️⃣ Seed Sản Phẩm
             if (!context.SanPhams.Any())
             {

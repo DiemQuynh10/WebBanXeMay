@@ -16,7 +16,8 @@ namespace WebBanXeMay.Areas.Admin.ViewModels
         [Range(0, int.MaxValue, ErrorMessage = "Số lượng không được âm")]
         public int SoLuong { get; set; }
 
-        public string? CC { get; set; }
+        public short? CC { get; set; }
+
         public string? MoTa { get; set; }
         public bool IsActive { get; set; } = true;
 

@@ -501,6 +501,59 @@ namespace WebBanXeMay.Migrations
                     b.ToTable("TuVans");
                 });
 
+            modelBuilder.Entity("WebBanXeMay.Models.UuDai", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("GiaTri")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("HinhAnhUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("LoaiId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("LoaiKM")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MoTa")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("NgayBatDau")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("NgayKetThuc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("SanPhamId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TenUuDai")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int?>("ThuongHieuId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoaiId");
+
+                    b.HasIndex("SanPhamId");
+
+                    b.HasIndex("ThuongHieuId");
+
+                    b.ToTable("UuDai");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -608,6 +661,27 @@ namespace WebBanXeMay.Migrations
                         .IsRequired();
 
                     b.Navigation("Loai");
+
+                    b.Navigation("ThuongHieu");
+                });
+
+            modelBuilder.Entity("WebBanXeMay.Models.UuDai", b =>
+                {
+                    b.HasOne("WebBanXeMay.Models.Loai", "Loai")
+                        .WithMany()
+                        .HasForeignKey("LoaiId");
+
+                    b.HasOne("WebBanXeMay.Models.SanPham", "SanPham")
+                        .WithMany()
+                        .HasForeignKey("SanPhamId");
+
+                    b.HasOne("WebBanXeMay.Models.ThuongHieu", "ThuongHieu")
+                        .WithMany()
+                        .HasForeignKey("ThuongHieuId");
+
+                    b.Navigation("Loai");
+
+                    b.Navigation("SanPham");
 
                     b.Navigation("ThuongHieu");
                 });

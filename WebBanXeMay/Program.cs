@@ -85,12 +85,11 @@ static bool IsAjaxOrApi(HttpRequest req)
     return false;
 }
 
-
 // ===== MVC + Razor Pages =====
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages();
 
-// ===== Session (tuỳ: nếu giỏ dùng DB rồi thì có thể bỏ) =====
+// ===== Session =====
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(o =>
 {
@@ -99,20 +98,35 @@ builder.Services.AddSession(o =>
     o.Cookie.IsEssential = true;
 });
 
-// ===== DI cho CartService (nếu dùng) =====
-// builder.Services.AddScoped<ICartService, CartService>();
-
+// ================================================================
+// BUILDER HOÀN TẤT
+// ================================================================
 var app = builder.Build();
 
 // ===== Seed dữ liệu (roles/users) =====
+// Code này của bạn đã ĐÚNG VỊ TRÍ
 using (var scope = app.Services.CreateScope())
 {
     var sp = scope.ServiceProvider;
     var userMgr = sp.GetRequiredService<UserManager<ApplicationUser>>();
     var roleMgr = sp.GetRequiredService<RoleManager<IdentityRole>>();
     var db = sp.GetRequiredService<AppDbContext>();
-    await DataSeeder.SeedAsync(userMgr, roleMgr, db);
+
+    // Thêm try-catch để an toàn
+    try
+    {
+        await DataSeeder.SeedAsync(userMgr, roleMgr, db);
+    }
+    catch (Exception ex)
+    {
+        var logger = sp.GetRequiredService<ILogger<Program>>();
+        logger.LogError(ex, "Đã xảy ra lỗi khi seed data.");
+    }
 }
+
+// ================================================================
+// CONFIGURE HTTP PIPELINE (SẮP XẾP LẠI)
+// ================================================================
 
 if (!app.Environment.IsDevelopment())
 {
@@ -121,28 +135,36 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-app.UseStaticFiles();
+app.UseStaticFiles(); // Phục vụ file CSS, JS, Images
 
-app.UseRouting();
-app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+app.UseRouting(); // 1. Bắt đầu định tuyến
 
-app.UseSession();          // nếu dùng session, để trước endpoints
-app.UseAuthentication();
-app.UseAuthorization();
+app.UseSession(); // 2. Dùng Session
 
-// ===== Endpoints =====
-app.MapRazorPages(); // cho /Identity/Account/* (Default UI)
-app.MapControllers();
+app.UseAuthentication(); // 3. Xác thực (biết bạn là ai)
+app.UseAuthorization(); // 4. Phân quyền (bạn được làm gì)
 
-// ⚠️ Quan trọng: map Areas trước default, và để controller mặc định là Dashboard trong Area
+// 5. MAP CÁC ENDPOINTS (PHẢI SAU KHI PHÂN QUYỀN)
+
+// Dòng này của bạn bị lặp (đã xóa)
+// app.MapControllerRoute(
+//     name: "default",
+//     pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapRazorPages(); // Cho /Identity/Account/* (Default UI)
+
+// ⚠️ Quan trọng: map Areas trước default
 app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 
+// Map default (controller=Home) sau cùng
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
-app.Run();
+// Dòng này bị thiếu trong file của bạn (hoặc bạn xóa nhầm), 
+// nó cần thiết nếu bạn không dùng "app.MapControllerRoute" cho mọi thứ
+// app.MapControllers(); // GHI CHÚ: Bạn đã dùng MapControllerRoute nên dòng này OK
+
+app.Run(); // Chạy ứng dụng

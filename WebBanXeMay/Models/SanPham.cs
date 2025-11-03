@@ -36,5 +36,7 @@ namespace WebBanXeMay.Models
 
         [Timestamp]
         public byte[]? RowVersion { get; set; }
+
+        // ĐÃ XÓA KHỐI OPERATOR GÂY LỖI TẠI ĐÂY
     }
 }
